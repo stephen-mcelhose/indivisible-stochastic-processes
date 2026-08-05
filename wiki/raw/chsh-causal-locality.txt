@@ -1,0 +1,945 @@
+The CHSH Game, Tsirelson’s Bound, and Causal Locality
+Jacob A. Barandes1∗, Mahmudul Hasan2†, and David Kagan2‡
+December 23, 2025
+
+arXiv:2512.18105v1 [quant-ph] 19 Dec 2025
+
+1
+
+Departments of Philosophy and Physics, Harvard University, 17 Oxford Street, Cambridge, MA 02138
+2
+
+Department of Physics, University of Massachusetts Dartmouth, North Dartmouth, MA 02747
+Abstract
+
+We reformulate the CHSH game in terms of indivisible stochastic processes. Using Barandes’s stochastic-quantum
+correspondence and its associated definition of causal locality, we present a novel proof of the Tsirelson bound. In
+particular, we show that unlike the no-signaling principle alone, the postulates defining causally local, indivisible
+stochastic processes are precisely strong enough to allow for violations of the Bell inequality up to, but not beyond,
+the Tsirelson bound.
+
+1
+
+Introduction
+
+Consider the CHSH inequality interpreted as arising from a coordination game [1, 2]: Before any given round, two
+players, Alice and Bob, agree on a strategy. They are unable to communicate directly once a round has begun. During
+each round of the game, Alice randomizes a bit and then sends the resulting value, along with a second bit value of
+her choosing, to the referee, Charlie. Bob does the same. Alice knows the values of the two bits she sends to Charlie,
+and Bob likewise knows the values of his two bits, but neither can be aware of the other’s randomized bit. To win the
+round, Alice and Bob’s generated bits must somehow add up (modulo 2) to match the product of their random bits.
+Under the assumptions of various versions of Bell’s theorem [3, 4, 5], Alice and Bob should not be able to win
+more than 3/4ths of the rounds, even if they are allowed to share correlated bits as resources. However, if the players
+share a suitably prepared entangled pair of qubits, then they can exceed the limitations of Bell’s theorem and saturate
+Tsirelson’s bound, winning cos2 (π/8) ≈ 85.4% of the time [6].
+Known physical systems, whether classical or quantum, obey the no-signaling principle, which is roughly that
+probabilities for local events depend only on locally available data, thereby ruling out the possibility of superluminal
+signals [7, 8]. In [9], Popescu and Rohrlich studied whether imposing no-signaling was sufficient to explain the existence
+of the Tsirelson bound. Utilizing a construction by Rastall [10], Popescu and Rohrlich demonstrated the existence of
+no-signaling models that maximally exceed Tsirelson’s bound. If such resources exist in nature, then they would allow
+Alice and Bob to win the CHSH game 100% of the time.
+Why then does our world appear to realize the intermediate range, violating Bell’s inequality while respecting
+Tsirelson’s bound? In [11], the authors put forward their principle of information causality, which states that local
+systems can gain only as much information about a remote system as is communicated to them. According to [11, 12],
+information causality can indeed be used to rule out no-signaling theories that exceed Tsirelson’s bound, though to
+arrive at the precise bound requires considering protocols that involve either a large number of bits or noisy channels.
+∗ jacob barandes@harvard.edu
+† mahmudul.hasan@umassd.edu
+‡ dkagan@umassd.edu
+
+1
+
+Is there another way to understand why our world allows correlations stronger than Bell’s, but not the theoretical
+maximum consistent with no-signaling? The stochastic-quantum correspondence [13, 14, 15] and the principle of causal
+locality formulated in [16] suggest an alternative. Consider the following postulates:
+1. The existence of system configurations: A physical system’s configurations form a set,1 and the system is in one
+of its possible configurations at any given instant. The configuration set of a composite system is the Cartesian
+product of the corresponding subsystem configuration sets.
+2. A stochastic description of time-directed dynamics: The laws governing a physical system’s evolution are described via time-directed conditional probabilities relating probabilities of configurations at a given conditioning
+time to probabilities of configurations at target times. The dynamics are generically non-Markovian. We will
+often take the conditioning time to be an initial time preceding a later target time, but there need not be any
+fundamental breaking of time-reversal symmetry or fundamental arrow of time. Subsystems are governed by
+marginal distributions derived from the laws of their parent systems.
+3. Causal locality: Physical influences as described by a system’s stochastic dynamics cannot propagate faster than
+the speed of light. That is, the stochastic dynamics of a localized system during a specific time interval cannot
+be conditionally dependent on any other systems beyond the range of light-like signals during that time interval.
+In [13, 14, 15], Barandes showed that the first two postulates are sufficient to describe all known physical systems,
+including quantum systems. Here, we illustrate how stochastic systems that respect the third postulate can violate Bell
+inequalities up to Tsirelson’s bound. Note the implication that any non-signaling scenario involving Tsirelson-violating
+correlations, such as PR boxes, cannot be modeled using the indivisible stochastic systems of [13].
+Section 2 reviews the CHSH game and the no-signaling (NS) box framework that demonstrates the existence of
+probabilistic strategies that win the game all the way up to the theoretical maximum, assuming suitable non-signaling
+resources shared by Alice and Bob. Section 3 outlines the stochastic-quantum correspondence and some of the key
+ideas for the definition of causal locality that we use in this work. In Section 4, we recast an arbitrary round of the
+CHSH game in stochastic terms. We then prove that adopting causal locality yields the Tsirelson bound. In Section 5,
+we consider some questions about the nature of causality and locality in quantum theory versus the stochastic picture,
+as well as suggesting some directions for future research.
+
+2
+
+Review of the CHSH Game
+
+2.1
+
+Setup
+
+In a given round of the CHSH game, two players, Alice and Bob, are spacelike separated. Alice randomizes a bit
+x ∈ {0, 1}, which she sends to Charlie, along with another bit q ∈ {0, 1} of her choosing. Alice is aware of both bit
+values. Bob follows the same procedure, randomizing y ∈ {0, 1} and choosing r ∈ {0, 1}, sending both to Charlie.
+Charlie tests whether the condition q ⊕ r = xy holds, where the operation ⊕ denotes addition modulo 2. If Alice and
+Bob win, they are awarded a point; if they lose, they are docked a point.
+Alice and Bob share a bipartite resource, prepared by Charlie in advance according to instructions that Alice and
+Bob agreed to before the start of the game. Charlie sends Alice one part of the resource and Bob the other. Only one
+bit of information is extractable from each part of the resource.
+1 We do not assume a richer mathematical structure, such as a Hilbert space.
+
+sufficient for our purposes.
+
+2
+
+The case of systems with finite sets of configurations is
+
+Let P (q, r, x, y) denote the probability that Alice and Bob return the bit values q, r, x, and y. Their expected score
+in any given round of the game is
+X
+
+⟨score⟩ =
+P (q, r, x, y)δ(q ⊕ r = xy) − P (q, r, x, y)δ(q ⊕ r ̸= xy)
+x,y,q,r
+
+=
+
+X
+
+(−1)xy−q⊕r P (q, r|x, y)P (x, y)
+
+(1)
+
+x,y,q,r
+
+=
+
+X
+
+
+(−1)xy P (0, 0|x, y) − P (0, 1|x, y) − P (1, 0|x, y) + P (1, 1|x, y) P (x, y),
+
+x,y
+
+where P (x, y) is the marginal joint probability of the bit value pair (x, y) and P (q, r|x, y) ≡ P (q, r, x, y)/P (x, y). The
+function δ(condition) = 1 if the condition in its argument is true, and is 0 otherwise. We can re-express the score by
+substituting P (1, 1|x, y) = 1 − P (0, 0|x, y) − P (0, 1|x, y) − P (1, 0|x, y) into the last expression, yielding
+X
+
+⟨score⟩ =
+(−1)xy 1 − 2P (0, 1|x, y) − 2P (1, 0|x, y) P (x, y)
+x,y
+
+=
+
+X
+
+(−1)xy P (x, y) − 2
+
+x,y
+
+X
+
+(−1)xy P (0, 1|x, y) + P (1, 0|x, y) P (x, y)
+
+(2)
+
+x,y
+
+= 1 − 2P (x = 1, y = 1) − 2
+
+X
+
+(−1)xy P (0, 1|x, y) + P (1, 0|x, y) P (x, y),
+x,y
+
+where the last equality in (2) follows from
+X
+(−1)xy P (x, y) = P (0, 0) + P (0, 1) + P (1, 0) − P (1, 1) = 1 − 2P (1, 1).
+
+(3)
+
+x,y
+
+If Alice and Bob generate the values x and y according to a uniform distribution, then P (x, y) = 1/4. Thus,
+!
+X
+
+1
+xy
+(−1) P (0, 1|x, y) + P (1, 0|x, y) .
+1−
+⟨score⟩ =
+2
+x,y
+
+(4)
+
+Equivalently, from (1), we have
+⟨score⟩ =
+
+2.2
+
+
+1X
+(−1)xy P (0, 0|x, y) − P (0, 1|x, y) − P (1, 0|x, y) + P (1, 1|x, y) .
+4 x,y
+
+(5)
+
+No-Signaling and NS Boxes
+
+The conditional probability distribution P (q, r|x, y) describes all possible correlations between Alice and Bob’s response
+bits, given the pair of input bits (x, y) they randomly generate and their use of the shared resource. Note that at this
+stage, P (q, r|x, y) is merely descriptive, and does not commit us to any particular underlying dynamical picture. The
+no-signaling principle is a physical criterion that is meant to constrain P (q, r|x, y), and thus indirectly encode some
+physical information in the correlations the conditional probabilities describe. These no-signaling correlations satisfy
+P (q|x, y) = P (q|x),
+
+P (r|x, y) = P (r|y),
+
+(6)
+
+where the marginal probabilities P (q|x, y) and P (r|x, y) are defined by
+P (q|x, y) ≡
+
+X
+
+P (r|x, y) ≡
+
+P (q, r|x, y),
+
+r
+
+X
+
+P (q, r|x, y).
+
+(7)
+
+q
+
+The no-signaling constraints describe the intuition that outcomes seen only locally by either Alice or Bob should only
+be affected by local influences. In the CHSH context, Alice’s outcomes for q should only be correlated with the bit
+value x, and, similarly, Bob’s outcomes for r should only be correlated with y.
+3
+
+Following [11, 17], we can characterize non-signaling resources using the family of distributions referred to as
+no-signaling (NS) boxes,
+
+1
+1 + (−1)xy−q⊕r E .
+(8)
+4
+Notice that this distribution is locally unbiased in that Alice and Bob each have marginal probabilities of 1/2 for any of
+PN S (q, r|x, y) =
+
+the outcomes q = 0, 1 and r = 0, 1, respectively. In particular, it satisfies the no-signaling conditions (6). Substituting
+(8) into (5) shows that the parameter E is equivalent to ⟨score⟩. The case E = 0 corresponds to Alice and Bob
+ignoring their random bit values, x and y, respectively, and simply selecting q and r randomly with the equivalent of
+fair coin tosses. When E = 1/2, Alice and Bob have chosen a strategy that allows them to win 3/4ths of the time,
+√
+saturating Bell’s inequality. The quantum upper limit corresponds to E = 1/ 2, while the ‘PR box’ construction of
+[9, 10] corresponds to E = 1.
+The no-signaling principle places no restrictions on the score parameter E in (8), and thus lacks the explanatory
+resources to single out the Tsirelson bound.
+
+3
+
+The Stochastic-Quantum Correspondence and Causal Locality
+
+3.1
+
+Indivisible Stochastic Systems
+
+Let C be the set of configurations of a system Q. For simplicity, we assume that C is finite, and let qt = 1, 2, . . . , N
+label the possible configuration of Q at time t. When we refer to a specific time tn that carries an index of its own, we
+employ the notation qn ≡ qtn . We assume at least one conditioning time t0 at which Q has no correlations with any
+other systems.
+Conditional probabilities p(qt |q0 ) encode stochastic dynamics. Given an initial standalone probability distribution
+over configurations p(q0 ) ≡ p(q0 ; t0 ), we may define a joint probability distribution,
+p(qt , q0 ) = p(qt |q0 )p(q0 ),
+
+(9)
+
+and marginalize over the configuration at the initial time to arrive at the standalone probability for configuration q at
+time t,
+p(qt ) =
+
+X
+
+p(qt |q0 )p(q0 ).
+
+(10)
+
+q0
+
+The formalism works for either t < t0 or t > t0 , but, for specificity, we will assume that t0 is the earliest time under
+consideration at which our system is uncorrelated with anything else and that all other times in the process occur later.
+Generically, systems evolve indivisibly, except for specific instants, including t0 , called division events or division
+times. Indivisible evolution means that the system’s configurations cannot be tracked, even in principle, which is
+reflected by the lack of any assignment of probabilities to system trajectories. By contrast, a divisible stochastic
+process during the time interval t0 → t has division times at each instant within the given time interval, up to the
+given level of precision.
+We define a stochastic matrix Γ(t ← t0 ) with components Γqt q0 (t ← t0 ) ≡ p(qt |q0 ). An indivisible stochastic process
+is called divisible at a time t1 if the stochastic matrix factorizes at that time,
+Γ(t ← t0 ) = Γ(t ← t1 )Γ(t1 ← t0 ),
+
+(11)
+
+where Γ(t ← t1 ) is a well-defined stochastic matrix of its own. In that case, we axiomatically take the matrix elements
+of Γ(t ← t1 ) to be conditional probabilities so that, given the standalone distribution at time t1 > t0 ,
+p(q1 ) =
+
+X
+
+p(q1 |q0 )p(q0 ),
+
+q0
+
+4
+
+(12)
+
+we may consistently write
+p(qt ) =
+
+X
+
+p(qt |q1 )p(q1 ),
+
+(13)
+
+q1
+
+where t > t1 . As with t0 , the time t1 is called a division event or division time. Correlations between the system
+Q and other systems are effectively washed out during a division event. Division events are often only approximate
+or effective, such as when they arise due to interactions between a system and a larger environment. We adopt a
+pragmatic perspective that all dynamical probabilistic statements are defined up to some given level of precision,
+which demarcates the validity of approximating a process as a division event.
+3.1.1
+
+Composite Systems
+
+As stipulated in the first postulate in Section 1, a configuration of a composite system QR can be expressed as an
+ordered pair (qt , rt ) of configurations qt and rt of the individual systems Q and R, respectively. Thus, the configurations
+of QR form a Cartesian product, CQR = CQ × CR , where CQ and CR are the configuration sets of the systems Q and
+R, respectively. Given an initial division event at t0 , the joint stochastic dynamics for QR are defined by conditional
+probabilities of the form p(qt , rt |q0 , r0 ) that describe the evolution of the initial probability distribution to later times
+t,
+p(qt , rt ) =
+
+X
+
+p(qt , rt |q0 , r0 )p(q0 , r0 ).
+
+(14)
+
+q0 ,r0
+
+Marginalizing yields mixed stochastic dynamics for Q and R,
+X
+X
+p(qt |q0 , r0 ) =
+p(qt , rt |q0 , r0 ),
+p(rt |q0 , r0 ) =
+p(qt , rt |q0 , r0 ).
+rt
+
+(15)
+
+qt
+
+If the conditional probabilities factorize,
+p(qt , rt |q0 , r0 ) = p(qt |q0 )p(rt |r0 ),
+
+(16)
+
+then we say that the subsystems Q and R do not interact during the interval t0 → t. If Q and R interact at a later
+time, then their composite stochastic dynamics will cease to factorize until a subsequent division event. Note that
+interactions are an example of the broader notion of causal influence defined in [16], and described in more detail in
+Section 3.3.
+
+3.2
+
+The Stochastic-Quantum Correspondence
+
+Trace Formula for Conditional Probabilities
+A system’s stochastic dynamics can be (non-uniquely) represented in terms of complex-valued elements of a matrix
+Θ(t ← t0 ),
+Θqt q0 (t ← t0 ) = eiθqt q0 (t)
+
+p
+p(qt |q0 ),
+
+p(qt |q0 ) = |Θqt q0 (t ← t0 )|2 ,
+
+(17)
+
+where θqt q0 (t) is an arbitrary phase. For the moment, let us consider the case where Θ(t ← t0 ) = U (t ← t0 ) is a unitary
+matrix. In that case, the corresponding matrix Γ(t ← t0 ) of conditional probabilities is called unistochastic[18]. The
+matrix U (t ← t0 ) acts linearly on a Hilbert space HC of dimension N . The configurations of the system define a
+preferred basis, {|q⟩}q , for HC . However, U (t ← t0 ) generically carries configuration-basis vectors to other vectors that
+are superpositions of configuration-basis vectors. These are not regarded as physical configurations of the system, but
+rather as a way to characterize the behavior of the system when it undergoes indivisible evolution.
+Returning to the case of generic Θ(t ← t0 ), we let Pq = |q⟩⟨q| be a projection matrix onto the configuration-basis
+vector |q⟩. The stochastic dynamic probabilities can now be expressed via the trace
+
+
+p(qt |q0 ) = Tr Pqt Θ(t ← t0 )Pq0 Θ† (t ← t0 ) .
+The relation (18) is the dictionary of the stochastic-quantum correspondence.
+5
+
+(18)
+
+Unistochastic Dynamics
+Any indivisible stochastic system’s quantum description can be dilated so that the enlarged system evolves according
+to a unitary time-evolution matrix U (t ← t0 ) with matrix elements Uqt q0 , as demonstrated in [14]. Processes that can
+be represented unitarily are called unistochastic processes. Their conditional probabilities satisfy
+
+
+2
+p(qt |q0 ) = Tr Pqt U (t ← t0 )Pq0 U † (t ← t0 ) = ⟨qt |U (t ← t0 )|q0 ⟩ .
+
+(19)
+
+Unitarity permits us to define U (t ← t′ ) ≡ U (t ← t0 )U † (t′ ← t0 ) for any t′ < t, which implies that U (t ← t0 ) =
+U (t ← t′ )U (t′ ← t0 ), and hence
+p(qt |q0 )
+
+=
+
+X
+
+Uq∗t q′ Uq∗′ q0 Uqt q′′ Uq′′ q0
+
+q ′ ,q ′′
+
+=
+=
+
+X
+q′
+′
+
+Uqt q′
+
+2
+
+2
+
+Uq′ q0
+
++
+
+X
+
+Uq∗t q′ Uq∗′ q0 Uqt q′′ Uq′′ q0
+
+q ′ ̸=q ′′
+′
+
+′
+
+Γ (t ← t )Γ(t ← t0 ) + qCor(t ← t′ ← t0 ).
+
+(20)
+
+Here the index q ′ corresponds to the intermediate configuration label at time t′ , and the matrix qCor(t ← t′ ← t0 )
+captures the discrepancy between actual indivisible unistochastic evolution and fictitious unistochastic evolution with
+a division event at t′ . Such discrepancies are typically referred to as quantum interference effects. The stochasticquantum correspondence thus situates quantum interference within the broader context of discrepancies between exact
+non-Markovian processes and any Markovian approximation.
+Division Events and Decoherence
+Stochastic evolution is generically indivisible. Given a system Q, let Tdiv denote the set of division times where
+Γ(t ← t0 ) = Γ(t ← tn )Γ(tn ← tn−1 ) · · · Γ(t1 ← t0 ),
+
+t0 , t1 , . . . , tn ∈ Tdiv ,
+
+(21)
+
+and t0 < t1 < . . . < tn < t. The stochastic-quantum correspondence associates effective division events with environmental decoherence [13].2 Such decoherence can be modeled in terms of dephasing channels Di that remove
+density-matrix coherence terms at the times ti ∈ Tdiv as expressed in the configuration basis. We refer to these as
+division channels.
+
+3.3
+
+Causal Influence and Causal Locality
+
+Consider two systems Q and R. Following [16], we say that R does not causally influence Q during the time interval
+starting with the initial division time t0 until the later target time t if
+p(qt |q0 , r0 ) = p(qt |q0 ),
+
+(22)
+
+where p(qt |q0 , r0 ) is the marginal conditional probability distribution derived from the joint conditional probability
+distribution p(qt , rt |q0 , r0 ). Otherwise, R does causally influence Q. Note that no external observers or measurements
+are invoked in this approach to causality. The laws formulated as conditional probabilities themselves provide the
+causal description in a non-interventionist variant of causal Bayesian network theory [19].
+If Q and R are causally independent, then their marginal conditional probability distributions satisfy
+p(qt |q0 , r0 )
+
+=
+
+p(qt |q0 ),
+
+(23)
+
+p(rt |q0 , r0 )
+
+=
+
+p(rt |r0 ).
+
+(24)
+
+2 Exact division events can also occur. See the example given in [13].
+
+6
+
+Figure 1: A spacetime diagram depicting one round of the CHSH game.
+
+The conditions (23) are weaker than the factorization condition (16) that characterizes non-interaction. Thus, interaction is a special case of causal influence.
+Suppose that Q and R are spatially separated. They form a causally local system if they are causally independent
+when c · (t − t0 ) is shorter than their separation distance, with c being the speed of light. Notice how the stochastic
+picture, in postulating a level of physical reality beneath the Hilbert spaces of standard quantum theory, makes it
+possible to formulate this new criterion of causal locality, which will turn out to be stronger than the no-signaling
+principle and will make it possible to derive the Tsirelson bound.
+
+4
+
+Stochastic Description of the CHSH Game
+
+Consider the overarching system made up of Alice A, Bob B, Charlie C, particle Q, particle R, and their local
+environment E. Alice, Bob, and Charlie are monitored by the environment nearly continuously, and so their local
+stochastic dynamics are effectively divisible. Particles Q and R may be shielded from the environment, and may thus
+undergo indivisible unistochastic evolution.
+Alice, Bob, and Charlie’s configurations at any given time t are denoted by at (. . .), bt (. . .), and ct (. . .), respectively,
+where ‘. . .’ represent details of a particular configuration, potentially including memories of past configurations. Alice
+and Bob are each able to send Charlie two bits of information per round. Charlie can also transmit Q and R to Alice
+and Bob, respectively. Finally, Charlie, Alice, and Bob can perform local operations that are described by indivisible
+stochastic processes on systems Q and R.
+Let t0 denote a division event for all of the systems initiating one round of the game. At this time, Charlie
+has particles Q and R in configurations q0 and r0 , respectively. During the interval t0 → t1 , Charlie implements
+the instructions given to him by Alice and Bob before the round began. At t1 , Charlie’s configuration will include
+information about the preparation of the composite system QR, which we denote c1 (Ψ, . . .). The preparation may
+
+7
+
+involve joining Q and R in an indivisible process, in which case the label Ψ in Charlie’s memory is correlated with a
+process rather than with any particular configuration (q1 , r1 ) of the joint system QR.
+Charlie sends Q to Alice and R to Bob at time t1 , with the particles arriving at time t2 . On receiving their
+particles, Alice and Bob generate the random bits x and y, respectively. The bit values are reflected in Alice and Bob’s
+configurations as a2 (x, . . .) and b2 (y, . . .). Alice and Bob perform local operations on Q and R, respectively, during the
+interval t2 → t3 . Note that Alice and Bob’s choices of local operations may be influenced by the values of x and y,
+respectively, as part of their prearranged strategy. Causal locality plays an important role here, ensuring that Alice’s
+choice of operation depends solely on x and Bob’s solely on y.
+At time t3 , Alice and Bob measure the configurations of Q and R to be q and r, respectively. Alice and Bob will
+choose their discretionary bits to be their measurement-outcome bits q and r, respectively. They communicate all of
+their bit values x, y, q, and r to Charlie, who receives the information at time t4 and whose configuration is now of the
+form c4 (q, r, x, y, Ψ, . . .). Charlie is thus able to check the win condition for the round and keep a tally of the score in
+memory.
+The overall process described above results in a hybrid stochastic distribution for q and r at times t ≥ t3 conditioned
+on Alice’s knowledge a2 (x) of x, Bob’s knowledge b2 (y) of y, and Charlie’s preparation c1 (Ψ),
+
+pxy (q, r|Ψ) ≡ p q, r; t|a2 (x), b2 (y), c1 (Ψ) ,
+
+t ≥ t3 ,
+
+(25)
+
+where a2 (x), b2 (y), and c1 (Ψ) lie along a single Cauchy hypersurface. The left-hand side of (25) introduces a notational
+shorthand, while the right-hand side makes explicit the conditional dependencies inherent in the stochastic process we
+are describing. We use lower-case ‘p’ to distinguish the stochastic distribution (25) above from the generic distribution
+P (q, r|x, y) introduced in Section 2.1.
+
+4.1
+
+The Role of Causal Locality
+
+In the CHSH context, causal locality implies further that
+
+pxy q|Ψ
+
+pxy r|Ψ
+
+
+
+px q|Ψ = p q; t|a2 (x), c1 (Ψ)
+
+
+≡ py r|Ψ = p r; t|b2 (y), c1 (Ψ) .
+
+≡
+
+(26)
+(27)
+
+Causal locality thus defines what it means for Alice and Bob’s operations to be local: Configuration r is outside of the
+future light cone of random bit x, and thus cannot be causally influenced by x. Similarly, configuration q is outside of
+the future light cone of random bit y, and thus cannot be causally influenced by y. However, the marginal probabilities
+for outcomes q and r both generically depend on the result of the preparation Ψ at time t1 , due to that indivisible
+process being in both of their causal pasts.
+The no-signaling principle by itself does not constrain the nature of the processes underlying the descriptive joint
+conditional probability distribution P (q, r|x, y) of Section 2. By contrast, causal locality is more stringent, requiring a
+stochastic picture with time-directed conditional probabilities that describe the underlying laws governing the system.
+At this stage, we claim
+Tsirelson’s bound: The stochastic-quantum correspondence implies that the CHSH game score associated
+√
+with a causally local unistochastic process given by pxy (q, r|Ψ) can be no greater than 1/ 2. Equivalently,
+√
+√
+the total win probability cannot exceed (1 + 2)/2 2.
+
+8
+
+Figure 2: At time t3 , the configuration q of Q may depend on the random bit x as it lies in the blue-shaded future light
+cone in the diagram. Similarly, the configuration r of R at time t3 lies in the red-shaded future light cone of random
+bit y, and may therefore depend on y. Both configurations q and r will generically depend on the preparation Ψ as it
+lies in the overlap of their past light cones under the intersection of the dotted lines in the diagram. However at t3 ,
+causal locality implies that r cannot depend on x and q cannot depend on y as each lies outside of the future light
+cones of x and y, respectively.
+
+4.2
+
+Proof
+
+Suppose that QR evolves unistochastically up until Alice and Bob’s measurements at time t3 . According to the
+stochastic-quantum dictionary established in [13], we have
+i
+h
+
+
+†
+†
+pxy q, r|Ψ = Tr Pq ⊗ Pr (AB)xy CΨ |q0 , r0 ⟩ ⟨q0 , r0 | CΨ
+(AB)xy
+i
+h
+
+†
+= Tr Pq ⊗ Pr (AB)xy |Ψ⟩ ⟨Ψ| (AB)xy ,
+
+(28)
+
+where Pq = |q⟩⟨q|, Pr = |r⟩⟨r|, (AB)xy is a unitary representation of Alice and Bob’s joint operations on QR, and CΨ
+is a unitary representation of Charlie’s preparation of QR.
+Using properties of the trace, we may re-express (28) as,
+
+
+†
+pxy q, r|Ψ = ⟨Ψ (AB)xy Pq ⊗ Pr (AB)xy Ψ⟩ .
+
+(29)
+
+Causal locality requires Alice and Bob’s joint operation to factorize: (AB)xy = Ax ⊗ By . Therefore,
+
+pxy q, r|Ψ = ⟨Ψ A†x Pq Ax ⊗ By† Pr By Ψ⟩ .
+
+(30)
+
+Aqx ≡ A†x Pq Ax ⊗ I,
+
+(31)
+
+We define the Hermitian operators
+Byr ≡ I ⊗ By† Pr By .
+
+We calculate the CHSH score for this setup by substituting P (q, r|x, y) = pxy (q, r|Ψ) into the formula (5),
+⟨score⟩
+
+=
+=
+=
+=
+
+
+1X
+(−1)xy pxy (0, 0|Ψ) − pxy (0, 1|Ψ) − pxy (1, 0|Ψ) + pxy (1, 1|Ψ)
+4 x,y
+X
+1
+⟨Ψ
+(−1)xy (A0x By0 − A0x By1 − A1x By0 + A1x By1 ) Ψ⟩
+4
+x,y
+X
+1
+⟨Ψ
+(−1)xy Ax By Ψ⟩
+4
+x,y
+
+
+1
+⟨Ψ A0 B0 + B1 + A1 B0 − B1 Ψ⟩ ,
+4
+9
+
+(32)
+
+(33)
+
+where
+Ax ≡ A0x − A1x ,
+
+By ≡ By0 − By1 .
+
+(34)
+
+
+
+C ≡ A0 B0 + B1 + A1 B0 − B1 ,
+
+(35)
+
+The quantity,
+
+is the usual CHSH operator, satisfying the Tsirelson bound,
+√
+⟨C ⟩ ≤ 2 2,
+
+(36)
+
+√
+and thus ⟨score⟩ ≤ 1/ 2.
+Recalling that the CHSH game awards +1 point for winning and -1 point for losing, the expected score per round
+is related to the probability of winning the round via
+⟨score⟩ = Pwin − Ploss = 2Pwin − 1,
+
+(37)
+
+where Pwin is the probability of winning the round and Ploss = 1 − Pwin is the probability of losing the round.
+Substituting Tsirelson’s bound for the score and solving (37) for the win probability yields
+√
+1+ 2
+√ .
+Pwin ≤
+2 2
+
+5
+
+(38)
+
+Future Directions and Conclusion
+
+Our work demonstrates that treating the CHSH game as a causally local unistochastic process reproduces the Tsirelson
+bound for the CHSH game. In particular, our intuitively natural condition of causal locality threads a fine needle
+between violating the CHSH inequality up to the Tsirelson bound while preserving the no-signaling principle.
+Does causal locality imply that quantum systems whose dynamics satisfy the no-signaling condition are themselves
+local, despite some famous arguments to the contrary? The trouble with drawing this conclusion is that textbook
+quantum theory does not supply a way to define local causal influence at a microphysical level, as has been argued
+in [16]. The standard Copenhagen interpretation refrains from assigning any picture whatsoever to the microphysical
+goings-on of our systems. As such, it precludes any possibility of a causally local explanation underlying the behavior
+of the system from one measurement to another.
+Causal locality relies on a different conceptual framework, one that, in contrast to standard quantum theory and the
+Copenhagen interpretation, does paint a picture of underlying laws governing the behavior of systems as they evolve
+from one configuration to another. All of the game’s actions can be formulated in terms of generically indivisible
+stochastic processes that occur entirely within a light cone that encompasses the entangling of qubit systems Q and
+R, their transmission to Alice and Bob, Alice and Bob’s subsequent local manipulations and measurements of Q and
+R, and, ultimately, the tallying of the score by Charlie.
+Our work implies that a violation of the Tsirelson bound requires either a violation of the principle of causal locality,
+and thus manifestly non-local dynamical laws, or requires laws that cannot be formulated in terms of unistochastic
+processes. Are there frameworks for dynamical laws that go beyond the indivisible stochastic systems formulated in
+[13]? We leave that question to future exploration.
+Other approaches specialize from the very beginning to quantum systems that are explicitly formulated in terms
+of unitary time-evolution operators on Hilbert spaces [20]. According to these alternative approaches, one needs to
+impose a technical condition to obtain violations of Tsirelson’s bound. This technical condition is that for a composite
+system consisting of localized subsystems at spacelike separation, the overall time-evolution operator should fail to
+tensor-factorize into unitary factors that individually encode the time evolution of each localized subsystem. One can
+show that such arrangements would lead to faster-than-light signaling. Our work, by contrast, does not assume that
+10
+
+we are limiting ourselves to the standard framework of textbook quantum theory based on a Hilbert-space formulation,
+thus allowing us to draw broader implications in the context of causally local unistochastic systems.
+In developing the tools for our re-examination of the CHSH game, we explored the connection between division
+events and decoherence via the stochastic-quantum correspondence for systems that possess memory. Such systems
+may exhibit division events that produce a Markov-like washing away of information at times before the most recent
+division time, but marginalizing over their memory subsystem leaves the remaining subsystem with a non-Markov-like
+chain of conditional probabilities. More concretely, consider a system A = SM with a subsystem S and a memory M
+that keeps track of the configurations s0 , s1 , . . . at the division events of the overall system. The effective dynamics of
+S are non-Markovian in the sense that
+p(st , sn , . . . , s1 , s0 )
+
+(39)
+
+= p(st |sn , . . . , s1 , s0 )p(sn |sn−1 , . . . , s1 , s0 ) · · · p(s1 |s0 )p(s0 ),
+A
+A
+where t > tn > · · · > t1 > t0 and the times t0 , t1 , . . . , tn ∈ Tdiv
+, where Tdiv
+is the set of division times for the system
+
+A. Note that we take time to be continuous, so the system evolves indivisibly between division times. Note, too, that
+t is not assumed to be a member of the set of division times.
+We conjecture that the quantum description of a non-Markovian conditional probability distribution is given by a
+case of the quantum comb or equivalent process-tensor constructions of [21, 22, 23],
+h
+i
+(n) 
+p(st |sn , sn−1 , . . . , s0 ) = Tr Pst ⊗ Psn ⊗ · · · ⊗ Ps0 Et←tn Kn {Psn ⊗ · · · ⊗ Ps0 } ,
+
+(40)
+
+where
+X
+
+Kn ρ(n) =
+Ps′n ⊗ · · · ⊗ Ps′0 ρ(n) Ps′n ⊗ · · · ⊗ Ps′0
+
+(41)
+
+s′0 ,...,s′n
+
+acts as an (n + 1)-time dephasing channel on an (n + 1)-time density matrix ρ(n) , and the time evolution of S from
+tn → t is represented by the evolution channel
+(n)
+
+Et←tn {Psn ⊗ · · · ⊗ Ps0 } = Rsn ,...,s0 (t) ⊗ Psn ⊗ · · · ⊗ Ps0 ,
+
+(42)
+
+Ps Rsn ,...,s0 (t)Ps = p(s|sn , . . . , s0 )Ps .
+
+(43)
+
+with
+
+Note that the division times of the whole system A do not reduce to division times for the subsystem S because S
+alone lacks the Markov-like property at these times. Nevertheless, joint and conditional probability distributions for S
+can depend on the division times of A in a non-Markovian manner. We thus refer to the division times of the whole
+system as effective conditioning times when describing subsystem S alone.
+Finally, it would be interesting to explore the structure of interference terms such as qCor(t ← t′ ← t0 ) in (20)
+that arise from the discrepancy between unistochastic processes and their Markovian approximations. We believe that
+the nontrivial structure of such matrices may provide a route toward a novel proof of Tsirelson’s bound and similar
+results, bypassing the need for explicit use of the quantum side of the stochastic-quantum correspondence.
+
+Acknowledgements
+M.H. was supported by the UMass Dartmouth Marine and Undersea Technology (MUST) Research Program sponsored
+by the Office of Naval Research (ONR) under grant N00014-22-1- 2012. D.K. was supported by the UMass Dartmouth
+MUST Research Program sponsored by the ONR under grant N00014-25-1-2315. We are also grateful for support from
+the American Institute of Mathematics.
+
+11
+
+References
+[1]
+
+John F. Clauser et al. “Proposed Experiment to Test Local Hidden-Variable Theories”. In: Physical Review
+Letters 23 (15 Oct. 1969), pp. 880–884. issn: 0031-9007. doi: 10.1103/PhysRevLett.23.880.
+
+[2]
+
+Boris Tsirelson. Quantum Information Processing Lecture Notes. Feb. 1997. url: https://www.webcitation.
+org/5fl2WZOMI.
+
+[3]
+
+J. S. Bell. “On the Einstein Podolsky Rosen paradox”. In: Physics Physique Fizika 1 (3 Nov. 1964), pp. 195–200.
+issn: 0554-128X. doi: 10.1103/PhysicsPhysiqueFizika.1.195.
+
+[4]
+
+J S Bell. The theory of local beables. Tech. rep. CERN, 1975. url: https://cds.cern.ch/record/980036.
+
+[5]
+
+J S Bell. “La Nouvelle Cuisine”. In: Speakable and unspeakable in quantum mechanics: collected papers on quantum
+philosophy. Ed. by John Stewart Bell. Cambridge University Press, 2004, pp. 232–248.
+
+[6]
+
+B. S. Cirel’son. “Quantum generalizations of Bell’s inequality”. In: Letters in Mathematical Physics 4 (2 Mar.
+1980), pp. 93–100. issn: 0377-9017. doi: 10.1007/BF00417500.
+
+[7]
+
+G. C. Ghirardi, A. Rimini, and T. Weber. “A general argument against superluminal transmission through the
+quantum mechanical measurement process”. In: Lettere al Nuovo Cimento 27 (10 Mar. 1980), pp. 293–298. issn:
+1827-613X. doi: 10.1007/BF02817189.
+
+[8]
+
+Thomas F. Jordan. “Quantum correlations do not transmit signals”. In: Physics Letters A 94 (6-7 Mar. 1983),
+p. 264. issn: 03759601. doi: 10.1016/0375-9601(83)90713-2.
+
+[9]
+
+Sandu Popescu and Daniel Rohrlich. “Quantum nonlocality as an axiom”. In: Foundations of Physics 24 (3 Mar.
+1994), pp. 379–385. issn: 0015-9018. doi: 10.1007/BF02058098.
+
+[10]
+
+Peter Rastall. “Locality, Bell’s theorem, and quantum mechanics”. In: Foundations of Physics 15 (9 Sept. 1985),
+pp. 963–972. issn: 0015-9018. doi: 10.1007/BF00739036.
+
+[11]
+
+Marcin Pawlowski et al. “Information causality as a physical principle”. In: Nature 461 (7267 Oct. 2009), pp. 1101–
+1104. issn: 0028-0836. doi: 10.1038/nature08400.
+
+[12]
+
+Nikolai Miklin and Marcin Pawlowski. “Information Causality without Concatenation”. In: Physical Review
+Letters 126 (22 June 2021), p. 220403. issn: 0031-9007. doi: 10.1103/PhysRevLett.126.220403.
+
+[13]
+
+Jacob A. Barandes. “The Stochastic-Quantum Correspondence”. In: Philosophy of Physics 3 (1 June 2025). issn:
+2753-5908. doi: 10.31389/pop.186.
+
+[14]
+
+Jacob A. Barandes. “The Stochastic-Quantum Theorem”. In: (Sept. 2023). url: https://arxiv.org/abs/
+2309.03085.
+
+[15]
+[16]
+
+Jacob A. Barandes. “Quantum Systems as Indivisible Stochastic Processes”. In: (July 2025).
+Jacob A. Barandes. “New Prospects for a Causally Local Formulation of Quantum Theory”. In: (Feb. 2024).
+url: https://arxiv.org/abs/2402.16935.
+
+[17]
+
+Ll. Masanes, A. Acin, and N. Gisin. “General properties of nonsignaling theories”. In: Physical Review A 73 (1
+Jan. 2006), p. 012112. issn: 1050-2947. doi: 10.1103/PhysRevA.73.012112.
+
+[18]
+
+Alfred Horn. “Doubly Stochastic Matrices and the Diagonal of a Rotation Matrix”. In: American Journal of
+Mathematics 76 (3 July 1954), p. 620. issn: 00029327. doi: 10.2307/2372705.
+
+[19]
+
+Judea Pearl. Causality. Cambridge University Press, Sept. 2009. isbn: 9780511803161. doi: 10.1017/CBO9780511803161.
+
+[20]
+
+H. Buhrman and S. Massar. “Causality and Tsirelson’s bounds”. In: Physical Review A 72 (5 Nov. 2005),
+p. 052103. issn: 1050-2947. doi: 10.1103/PhysRevA.72.052103.
+
+12
+
+[21]
+
+G. Chiribella, G. M. D’Ariano, and P. Perinotti. “Quantum Circuit Architecture”. In: Physical Review Letters
+101 (6 Aug. 2008), p. 060401. issn: 0031-9007. doi: 10.1103/PhysRevLett.101.060401.
+
+[22]
+
+Simon Milz et al. “When Is a Non-Markovian Quantum Process Classical?” In: Physical Review X 10 (4 Dec.
+2020), p. 041049. issn: 2160-3308. doi: 10.1103/PhysRevX.10.041049.
+
+[23]
+
+Simon Milz and Kavan Modi. “Quantum Stochastic Processes and Quantum non-Markovian Phenomena”. In:
+PRX Quantum 2 (3 July 2021), p. 030201. issn: 2691-3399. doi: 10.1103/PRXQuantum.2.030201.
+
+13
+
+

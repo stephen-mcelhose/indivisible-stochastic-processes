@@ -1,0 +1,1969 @@
+The Stochastic-Quantum Theorem
+Jacob A. Barandes∗
+
+arXiv:2309.03085v2 [quant-ph] 5 Feb 2026
+
+February 6, 2026
+
+Abstract
+This paper introduces several new classes of mathematical structures that have close connections with physics and with the theory of dynamical systems. The most general of these
+structures, called indivisible stochastic processes, collectively encompass many important kinds
+of stochastic processes, including Markov chains and random dynamical systems. This paper
+then states and proves a new theorem that establishes a precise correspondence between any
+indivisible stochastic process and a unitarily evolving quantum system. This theorem therefore
+leads to a new formulation of quantum theory, alongside the Hilbert-space, path-integral, and
+quasi-probability formulations. The theorem also provides a first-principles explanation for why
+quantum systems are based on the complex numbers, Hilbert spaces, linear-unitary time evolution, and the Born rule. In addition, the theorem suggests that by selecting a suitable Hilbert
+space, together with an appropriate choice of unitary evolution, one can simulate any indivisible
+stochastic process on a quantum computer, thereby potentially opening up an extensive set of
+novel applications for quantum computing.
+
+1
+
+Introduction
+
+In the development of physical theories, it sometimes turns out that existing definitions are too
+conceptually limiting, and that more flexible definitions are needed. Working with more flexible
+definitions at a higher level of abstraction or generality may make it easier to discover new connections or prove new theorems, which would then also apply down at the lower level of the original
+definitions.
+This paper will argue that by appropriately generalizing standard definitions of dynamical systems to include various forms of non-Markovianity, one can obtain novel classes of mathematical
+structures that encompass an extensive array of physically important models. As with a traditionally defined dynamical system, each such mathematical structure describes a physical system
+∗
+
+Departments of Philosophy and Physics,
+Harvard
+cob_barandes@harvard.edu; ORCID: 0000-0002-3740-4418
+
+1
+
+University,
+
+Cambridge,
+
+MA
+
+02138;
+
+ja-
+
+moving deterministically or stochastically along some trajectory in a configuration space, albeit
+with a more general set of laws than according to standard definitions.1
+This paper also states and proves a new theorem showing that despite being based on trajectories in configuration spaces, the newly introduced class of indivisible stochastic processes actually includes all quantum systems with finite-dimensional Hilbert spaces.2 As a consequence, this
+stochastic-quantum theorem potentially offers a more conceptually transparent way to understand
+quantum systems, with superpositions no longer regarded as literal blends of physical states. The
+theorem also provides a first-principles explanation for features of quantum theory that are usually
+taken to be axiomatic, including Hilbert spaces over the complex numbers, linear-unitary evolution,
+and the Born rule.
+Seen from another point of view, this stochastic-quantum correspondence yields an alternative
+way to formulate quantum theory—a formulation that is phrased in the language of trajectories
+unfolding stochastically in configuration spaces according to ordinary notions of probability. This
+alternative formulation is distinct from the traditional Hilbert-space formulation (Dirac 1930, von
+Neumann 1932), the path-integral formulation (Dirac 1933; Feynman 1942, 1948), and the quasiprobability formulation (Wigner 1932, Moyal 1949).
+From a more practical perspective, turning this stochastic-quantum correspondence around suggests that unitarily evolving quantum systems can be put to work simulating a very broad class
+of non-Markovian stochastic processes, thereby potentially opening up an extensive suite of new
+applications for quantum computers.
+As this paper will explain, indivisible stochastic processes are inherently non-Markovian. The
+vast majority of research on non-Markovianity in quantum theory has focused on the phenomenological appearance of non-Markovian-like time evolution for density matrices of open quantum systems,
+due to interactions with their environments and associated feedback effects.
+A remarkable and important exception was the work of Glick and Adami (2020), who constructed
+an iterated generalization of the ‘Wigner’s friend’ thought experiment, whose original incarnation
+first showed up in Everett’s unpublished 1956 dissertation and was developed further by Wigner
+several years later (Everett 1956, Wigner 1961). In their paper, Glick and Adami analyzed a
+hypothetical collection of small devices carrying out sequential measurements on a given quantum
+system, all inside a perfectly sealed container. In particular, Glick and Adami showed that it makes
+an observable difference whether those sequential measurements are treated as collapse events or
+not. If the individual measurements are treated as collapse events, then the overall system behaves
+effectively as a Markov chain, according to a definition of Markovianity that coincides with the
+notion of divisibility used in the present work. By contrast, if the individual measurements are
+treated as a form of unitary time evolution, so that the overall set-up is truly regarded as a closed
+system, then careful quantum-state tomography could reveal distinct empirical signatures of non1
+
+For pedagogical treatments of the standard theory of dynamical systems, see, for instance, Devaney (1989);
+Strogatz (1994); or Katok, Hasselblatt (1995).
+2
+It is worth keeping in mind that “finite” can still mean very large, with a level of discreteness that can be well
+below any conceivable experimental resolution.
+
+2
+
+Markovianity, meaning that a fundamental form of non-Markovianity for closed systems has been
+lurking in quantum theory all along.
+Section 2 begins by defining deterministic generalizations of dynamical systems, followed by the
+introduction of important distinctions between indivisible, Markovian, and Markovian-homogeneous
+dynamics. Section 3 provides a generalized definition of a system with stochastic laws, shows how
+to represent such a system in the formalism of linear algebra, describes connections between this
+work and the existing research literature, defines the relationship between a composite system and
+its subsystems, and introduces the crucial notion of a unistochastic process. Section 4 states the
+stochastic-quantum theorem, whose proof is this paper’s primary goal, and then discusses some
+important corollaries and provides a simple example of the theorem in practice. Section 5 lays
+out the theorem’s proof, which entails explicitly constructing the claimed correspondence between
+stochastic processes and quantum systems along the way. Section 6 concludes the paper with a brief
+discussion of future work.
+
+2
+
+Deterministic Systems
+
+2.1
+
+Indivisible Dynamical Systems
+
+Dynamical systems are abstract mathematical structures that usefully model many deterministic
+physical processes. According to the standard definition (Devaney 1989; Strogatz 1994; Katok,
+Hasselblatt 1995), a dynamical system consists of a map representing some kind of evolution law
+that can be applied repeatedly to the elements of some set of states. A dynamical system is usually
+assumed to be divisible, in the sense that one can ‘divide up’ its evolution law over any time duration
+into well-defined evolution laws that describe intermediate time durations.3 The more general case
+would be an indivisible dynamical system that might lack this feature.
+The terms ‘divisible’ and ‘indivisible’ for dynamical laws are remarkably new. This terminology
+appears to be due to Wolf and Cirac, who introduced it in a 2008 paper on quantum channels (Wolf,
+Cirac 2008).
+To accommodate the eventual possibility of indivisible evolution, this paper will define an indivisible dynamical system to mean a tuple of the form
+(X , T , f )
+
+(1)
+
+that consists of the following data.
+• The symbol X denotes a set that will be called the indivisible dynamical system’s state space
+(or phase space), and whose individual elements i ∈ X denote the system’s (allowed) states.
+• Note that X may or may not be a finite set, and it may or may not involve additional
+3
+
+Note that this terminology is unrelated to the much older concept of infinite divisibility, which refers to a
+probability distribution that can be expressed as the probability distribution of a sum of any integer number of
+independent and identically distributed random variables.
+
+3
+
+structure in its definition, such as a measure-theoretic structure or a vector-space structure.
+For the purposes of this paper, no such additional structure will be specified or assumed.
+More broadly, for reasons of brevity and simplicity, this paper will entirely set aside measuretheoretic considerations that arise for the case of uncountable sets.
+• The symbol T denotes the system’s set of target times t ∈ T , where T may or may not be
+isomorphic to a subset of the real line R under addition.
+• The symbol f denotes a map
+f :X ×T →X
+
+(2)
+
+that will be called the system’s dynamical map. This dynamical map f takes as inputs any
+state i and any target time t, and outputs a state f (i, t) ∈ X :
+[for all i ∈ X , t ∈ T ].
+
+i, t 7→ f (i, t) ∈ X
+
+(3)
+
+• Fixing the target time t turns f into a time-dependent dynamical map
+ft : X → X
+
+(4)
+
+i 7→ ft (i) ≡ f (i, t) [for all i ∈ X ].
+
+(5)
+
+defined by
+
+• Without any important loss of generality, the set of target times T will be assumed to include
+an element denoted by 0 and called the initial time. It will be further assumed that at the
+initial time 0, the time-dependent dynamical map ft trivializes to the identity map idX on X :
+or f0 (i) = i [for all i ∈ X ].
+
+f0 = idX ,
+
+(6)
+
+• One can regard the argument i appearing in the expression ft (i) as an initial state of the
+system at the initial time 0, with the time-dependent dynamical map ft then describing the
+evolution of that state i from the initial time 0 to the target time t.
+• Given a fixed state i, the set of states
+{ft (i) | t ∈ T } ⊂ X
+
+(7)
+
+describes the orbit, or trajectory, of the initial state i through the system’s state space X
+according to the dynamical map f .
+In many applications, one takes the set of target times T to be a semigroup, meaning that the
+definition of T includes an associative binary operation ⋆ (which is often denoted instead by + in
+the commutative case):
+
+
+t, t′ 7→ t ⋆ t′ ∈ T
+for all t, t′ ∈ T ,
+(8)
+4
+
+(t ⋆ t′ ) ⋆ t′′ = t ⋆ (t′ ⋆ t′′ )
+
+
+
+for all t, t′ , t′′ ∈ T .
+
+(9)
+
+One usually also takes the initial time 0 to be the identity element under this binary operation,
+0 ⋆ t = t ⋆ 0 = t [for all t ∈ T ],
+
+(10)
+
+in which case T becomes a monoid, meaning a semigroup with an identity element. If, furthermore,
+every target time t has an inverse t′ such that t ⋆ t′ = t′ ⋆ t = 0, then T becomes a group.
+
+2.2
+
+Markovian Dynamical Systems
+
+In the most general case, an indivisible dynamical system will not provide a way to evolve a system
+from a non-initial target time t′ ̸= 0 to another target time t. An indivisible dynamical system will
+also generically lack any means of ‘dividing up’ the evolution from 0 to t ̸= 0 into well-defined forms
+of evolution over intermediate time durations between 0 and t (even assuming that the set of times
+T has a notion of ordering). To make contact with the kinds of dynamical systems considered more
+widely in the research literature, it will therefore be necessary to introduce a somewhat less general
+class of mathematical structures.
+This paper will define a Markovian (or divisible) dynamical system to be a tuple of the form
+(X , T , g).
+
+(11)
+
+• Here X is a state space and T is a set of times (no longer called target times) forming a
+monoid, whose identity element 0 plays the role of an initial time, as usual.
+• The symbol g denotes a map
+g :X ×T2 →X
+
+(12)
+
+that will be called the Markovian dynamical system’s transition map. This transition map g
+takes as inputs any state i and any pair of times t, t′ , and outputs a state g(i, (t, t′ )) ∈ X :
+
+i, t, t′ 7→ g i, t, t′ ∈ X
+
+
+for all i ∈ X , t, t′ ∈ T .
+
+(13)
+
+The transition map g here should be understood as describing the evolution or transition of
+the state i at the time t′ to the state g(i, (t, t′ )) at the time t.
+• Fixing two times t, t′ turns g into a time-dependent transition map
+gt←t′ : X → X
+5
+
+(14)
+
+defined by
+i 7→ gt←t′ (i) ≡ g i, t, t′
+
+
+
+(15)
+
+[for all i ∈ X ].
+This time-dependent transition map will be required to trivialize to the identity map idX on
+X when t′ = t,
+gt←t = idX
+
+[for all t ∈ T ],
+
+(16)
+
+or gt←t (i) = i [for all i ∈ X , t ∈ T ],
+as well as satisfy the ‘divisibility condition’
+gt←t′′ = gt←t′ ◦ gt′ ←t′′
+
+
+for all t, t′ , t′′ ∈ T ,
+
+(17)
+
+where ◦ denotes function composition. The divisibility condition means that the time-dependent
+transition map gt←t′′ factorizes or ‘divides up’ into a part gt′ ←t′′ that carries out the evolution
+from t′′ to t′ , followed by a part gt←t′ that carries out the evolution from t′ to t.
+• Choosing the time t′ in the time-dependent transition map gt←t′ to be the initial time 0
+naturally defines a time-dependent dynamical map (4),
+[for all t ∈ T ],
+
+ft ≡ gt←0
+
+(18)
+
+which then also defines an overall dynamical map f : X × T → X according to f (i, t) ≡ ft (i).
+The trivialization condition g0←0 = idX from (16) ensures that ft satisfies the corresponding
+trivialization condition f0 = idX in (6). It follows that every Markovian dynamical system is,
+in particular, a special case of an indivisible dynamical system, one that includes the additional
+structure that corresponds to having a transition map g.
+• Meanwhile, setting t′′ = 0 in the divisibility condition (17) on the transition map g yields the
+subsidiary divisibility condition
+ft = gt←t′ ◦ ft′
+
+
+
+
+for all t, t′ ∈ T ,
+
+(19)
+
+which means that the time-dependent dynamical map ft ‘divides up’ into a part ft′ that carries
+out the evolution from the initial time 0 to t′ , followed by a part gt←t′ that carries out the
+evolution from t′ to t.
+• It also follows from the subsidiary divisibility condition (19), together with the trivialization
+condition f0 = idX in (6), that the time-dependent dynamical map ft has a well-defined
+6
+
+inverse ft−1 given by
+ft−1 = g0←t
+
+[for all t ∈ T ].
+
+(20)
+
+That is, a Markovian dynamical system’s time-dependent dynamical maps ft are invertible.4
+
+2.3
+
+Markovian-Homogeneous Dynamical Systems
+
+A Markovian dynamical system will be called Markovian-homogeneous (or time-homogeneous) if it
+has the special property
+
+
+gt⋆t′ ←t′ = gt←0 for all t, t′ ∈ T .
+(21)
+Equivalently, using ft ≡ gt←0 from (18), one can write this special property as
+gt⋆t′ ←t′ = ft
+
+
+
+for all t, t′ ∈ T .
+
+(22)
+
+It then follows immediately from the subsidiary divisibility condition (19) that the dynamical map
+f : X × T → X gives a semigroup action of the set of times T on the state space X , in the sense
+that the semigroup operation ⋆ on T is mapped to function composition:
+ft⋆t′ = ft ◦ ft′
+
+
+
+
+for all t, t′ ∈ T .
+
+(23)
+
+This equation is an example of homogeneity in time, which implies that time evolution depends
+only on duration and not on absolute times.
+Notice that the homogeneity property (23) is phrased directly in terms of a dynamical map
+f , so it can be imposed on an indivisible dynamical system (X , T , f ), without any need to invoke
+a transition map g. In that case, it also follows that there is no longer a meaningful distinction
+between an indivisible dynamical system (X , T , f ) and a Markovian dynamical system (X , T , g).
+As such, if the homogeneity property (23) is imposed, then the resulting mathematical structure
+will simply be called a Markovian-homogeneous dynamical system.
+What most references call a dynamical system corresponds to what this paper would call a
+Markovian-homogeneous dynamical system. That is, a dynamical system, without any further
+qualifiers, is a tuple (X , T , f ) for which X is a state space, T is a set of times forming a monoid,
+and f : X × T → X is a dynamical map satisfying the homogeneity property (23). It follows that
+an indivisible dynamical system (1) is a generalization of the kinds of dynamical systems that are
+usually considered in textbooks, in the research literature, and in many applications.
+In the most general cases, however, indivisible dynamical systems will not satisfy the homogeneity property (23). Nor will it necessarily be possible to obtain a given indivisible dynamical system
+(X , T , f ) by starting with a Markovian dynamical system (X , T , g) and then defining a dynamical
+map f according to ft ≡ gt←0 for all times t, as in (18). Indeed, in the case in which there do not
+4
+
+If the set of times T has a well-defined ordering relation, and if one modifies the definition of a Markovian
+dynamical system (X , T , g) by restricting the transition map (12) so that gt←t′ is only defined when t′ comes before
+t according to that ordering relation, then the arguments leading to (20) will break down. In that case, the timedependent dynamical maps ft will not necessarily have inverses.
+
+7
+
+exist inverse time-dependent dynamical maps ft−1 , then, in light of the inversion formula (20), there
+would be an immediate obstruction to deriving a dynamical map f from a transition map g.
+An indivisible dynamical system (X , T , f ) that cannot be derived from a Markovian dynamical
+system (X , T , g) will lack the structure needed to divide up its time evolution into intermediate
+durations.
+
+3
+
+Stochastic Processes
+
+3.1
+
+Indivisible Stochastic Processes
+
+This paper will be concerned primarily with a mathematical structure that replaces the deterministic
+behavior of an indivisible dynamical system (1) with probabilistic, or stochastic, behavior. An
+indivisible stochastic process will be defined to mean a tuple of the form
+(C, T , T0 , Γ, p, A)
+
+(24)
+
+that consists of the following data.
+• The symbol C denotes a set called the system’s configuration space, and the elements of C
+are called the system’s (allowed) configurations. Configurations and configuration spaces will
+play an analogous role for indivisible stochastic processes that states and state spaces play for
+indivisible dynamical systems.
+• The reason for switching the terminology from ‘states’ to ‘configurations’ is conceptual. In
+applications of the theory of dynamical systems to physical situations, such as in classical
+Hamiltonian mechanics, the notion of a ‘state’ is often taken to include rates of change or
+momenta in addition to configurations, because defining a ‘state’ in that way can make it
+possible to obtain deterministic laws in the form of first-order differential equations. For
+an indivisible stochastic process, by contrast, the probabilistic laws may mean that rates of
+change and momenta are not well-defined in the absence of specifying a trajectory. In that
+case, the only available notion of a ‘state’ is limited to the more rudimentary notion of a
+‘configuration,’ which is more like a static arrangement of things.
+• For the purposes of this paper, C will be assumed to be a finite set, with some (possibly very
+large) number N of elements denoted by 1, 2, 3, . . . , N , and indexed by Latin letters i, j, . . . .
+For brevity, and by an abuse of notation, the symbol C will sometimes be used to refer to the
+indivisible stochastic process as a whole.
+• The symbol T denotes the system’s set of target times, including a time 0 that will be called
+the system’s initial time.
+• The symbol T0 denotes the system’s set of conditioning times, and is taken to be a subset
+T0 ⊂ T of the set of target times. Without any real loss of generality, T0 will be assumed to
+8
+
+include the initial time 0. In practical cases, T0 will often be assumed to be a ‘sparse’ subset
+of T , in the sense that T will contain many times not in T0 .
+• The symbol Γ denotes a map
+Γ : C 2 × T × T0 → [0, 1] ⊂ R
+
+(25)
+
+that will be called the transition map of the indivisible stochastic process, where [0, 1] denotes
+the closed unit interval 0 ≤ x ≤ 1. Each value of this transition map will be labeled as
+Γij (t ← t0 ) ≡ Γ((i, j), (t, t0 ))
+
+(26)
+
+[for all i, j ∈ C, t ∈ T , t0 ∈ T0 ],
+and will be called the conditional transition probability p(i, t|j, t0 ) for the system to be in its
+ith configuration at the target time t, given that the system is in its jth configuration at the
+conditioning time t0 :
+Γij (t ← t0 ) ≡ p(i, t|j, t0 ) ∈ [0, 1]
+
+(27)
+
+[for all i, j ∈ C, t ∈ T , t0 ∈ T0 ].
+• The transition map Γ is required to satisfy the standard normalization condition
+N
+X
+
+Γij (t ← t0 ) =
+
+i=1
+
+N
+X
+
+p(i, t|j, t0 ) = 1
+
+(28)
+
+i=1
+
+[for all j ∈ C, t ∈ T , t0 ∈ T0 ],
+as well as the trivialization condition
+
+1 for i = j,
+Γij (t0 ← t0 ) ≡ δij ≡
+0 for i ̸= j
+
+(29)
+
+[for all t0 ∈ T0 ],
+where δij is the usual Kronecker delta.
+• The symbol p denotes a map
+p : C × T → [0, 1] ⊂ R
+
+(30)
+
+that will be called the system’s standalone probability distribution. Each value of this map
+will be labeled as
+pi (t) ≡ p(i, t) ∈ [0, 1]
+[for all i ∈ C, t ∈ T ],
+9
+
+(31)
+
+and will be called the standalone probability for the system to be in its ith configuration at
+the target time t.
+• Only the standalone probabilities p1 (0), . . . , pN (0) at the initial time 0 will be taken to be
+freely adjustable, subject to the standard normalization condition
+N
+X
+
+pj (0) = 1.
+
+(32)
+
+j=1
+
+The standalone probabilities at every other target time t will be assumed to be defined by the
+following law of total probability or marginalization condition:
+pi (t) ≡
+
+N
+X
+
+Γij (t ← 0)pj (0)
+
+(33)
+
+j=1
+
+=
+
+N
+X
+
+p(i, t|j, 0)pj (0)
+
+j=1
+
+[for all i ∈ C, t ∈ T ].
+The normalization condition (28) on the transition map Γ and the normalization condition (32)
+on the standalone probabilities at the initial time 0 then together ensure that the probability
+distribution p satisfies the standard normalization condition more generally:
+N
+X
+
+pi (t) = 1 [for all t ∈ T ].
+
+(34)
+
+i=1
+
+• Note that the definition of the transition map Γ is independent of the choice of standalone
+probabilities p1 (0), . . . , pN (0) at the initial time 0. That is, Γ can be freely adjusted independently of those initial standalone probabilities. Importantly, the law of total probability (33)
+therefore defines a linear relationship between the standalone probabilities p1 (0), . . . , pN (0) at
+the initial time 0 and the standalone probabilities p1 (t), . . . , pN (t) at any target time t. In
+the work ahead, it will be argued that this linear relationship is ultimately responsible for the
+linearity of time evolution in quantum theory.
+• The transition map Γ will be assumed to satisfy the following divisibility condition for any
+target time t ∈ T and any pair of conditioning times t0 , t′ ∈ T0 ⊂ T :
+Γij (t ← t0 ) =
+
+N
+X
+
+
+
+Γik t ← t′ Γkj t′ ← t0
+
+k=1
+
+
+
+
+for all i, j ∈ C, t ∈ T , t0 , t′ ∈ T0 .
+
+As such, conditioning times like t′ will alternatively be called division events.
+10
+
+(35)
+
+• If t′ is a target time but not a conditioning time, then the values Γik (t ← t′ ) appearing in
+the divisibility condition (35) will not be well-defined, and the divisibility condition will not
+hold.5 The process described here is therefore indivisible for generic target times t′ , in a sense
+that parallels the notion of indivisibility for an indivisible dynamical system, as introduced
+earlier in this paper.
+• By combining the marginalization condition (33) with the divisibility condition (35), it follows that the standalone probabilities p1 (t), . . . , pN (t) at any target time t ∈ T and the standalone probabilities p1 (t′ ), . . . , pN (t′ ) at any conditioning time t′ are related by the following
+marginalization condition of their own:
+pi (t) =
+
+N
+X
+
+
+
+Γij t ← t′ pj t′
+
+(36)
+
+
+
+p i, t|j, t′ pj t′
+
+(37)
+
+j=1
+
+=
+
+N
+X
+j=1
+
+
+
+for all i ∈ C, t ∈ T , t′ ∈ T0 .
+
+(38)
+
+• The transition map Γ will not be assumed to satisfy anything like a homogeneity property.
+More precisely, no assumption will be made that given any pair of target times t, t′ , there will
+exist a target time t′′ such that the following homogeneity property holds:
+Γij (t ← 0) =
+
+N
+X
+
+
+
+Γik t′′ ← 0 Γkj t′ ← 0
+
+(39)
+
+k=1
+
+[for all i, j ∈ C].
+That is, an indivisible stochastic process will generically be non-Markovian.
+• These notions of indivisibility and non-Markovianity represent a distinct way to generalize the
+Markovian case, as compared with most forms of non-Markovianity described in textbooks
+and in the research literature. According to those more traditional forms of non-Markovianity,
+as emphasized by Gillespie (1998, 2000), one assumes that the set of target times T has an
+ordering relation, and one further assumes the existence of higher-order conditional probabilities p(i, t|j1 , t1 ; j2 , t2 ; . . . ) that are conditioned on arbitrarily many conditioning times
+t1 , t2 , . . . . From that more traditional standpoint, the system is Markovian if and only if
+the latest conditioning time t1 always screens off all the earlier conditioning times t2 , . . . , so
+that p(i, t|j1 , t1 ; j2 , t2 ; . . . ) = p(i, t|j1 , t1 ). The definition of an indivisible stochastic process
+presented in this paper does not assume fixed values of such higher-order conditional probNote that if the quantities Γkj (t′ ← t0 ) are regarded as forming an N × N stochastic matrix, a term to be defined
+shortly, then the inverse matrix, if it exists, will always have negative entries unless both matrices are permutation
+matrices, as follows from an elementary theorem of linear algebra. It follows that one cannot safely define the
+non-negative quantities Γik (t ← t′ ) by invoking inverse matrices.
+5
+
+11
+
+abilities in the first place, and therefore, in a sense, represents a whole equivalence class of
+non-Markovian models, each of which is called a non-Markovian realizer. In particular, an indivisible stochastic process is defined by fixing less information than any of its non-Markovian
+realizers.
+• The symbol A denotes a commutative algebra of maps of the form
+A:C×T →R
+
+(40)
+
+under the usual rules of function arithmetic, and will be called the system’s algebra of random
+variables. The individual values of each random variable A ∈ A will be labeled as
+ai (t) ≡ A(i, t) ∈ R [for all i ∈ C, t ∈ T ].
+
+(41)
+
+Each such value ai (t) will be called the magnitude or value of the random variable A when
+the system is in its ith configuration at the target time t. No assumption will be made here
+that these magnitudes are all distinct, even at any fixed target time t.
+• For the purposes of this paper, the algebra of random variables A will always be taken to be
+maximal, in the sense of containing every well-defined map of the form (40).
+• Fixing the target time t, the expectation value ⟨A(t)⟩ of a random variable A will denote its
+statistical average according to the standalone probability distribution p at the target time t:
+⟨A(t)⟩ ≡
+
+N
+X
+
+ai (t)pi (t).
+
+(42)
+
+i=1
+
+3.2
+
+Ingredients from Linear Algebra
+
+Given an indivisible stochastic process (C, T , T0 , Γ, p, A), with C a configuration space of finite
+integer size N , it will be convenient to introduce some formalism from linear algebra.
+• Fixing a target time t, let p(t), called the system’s (time-dependent) probability vector, denote
+the N × 1 column vector whose ith entry is the ith standalone probability pi (t):
+
+
+
+p1 (t)
+ . 
+. 
+p(t) ≡ 
+ . .
+pN (t)
+
+(43)
+
+• Fixing a target time t and a conditioning time t0 , let Γ(t ← t0 ), called the system’s (timedependent) transition matrix, denote the N × N matrix for which the entry in the ith row,
+12
+
+jth column is the conditional transition probability Γij (t ← t0 ) ≡ p(i, t|j, t0 ):
+
+
+Γ11 (t ← t0 ) Γ12 (t ← t0 )
+
+..
+Γ(t ← t0 ) ≡ 
+.
+Γ21 (t ← t0 )
+
+
+p(1, t|1, t0 ) p(1, t|2, t0 )
+
+..
+
+= p(2, t|1, t0 )
+.
+
+
+
+
+
+ΓN N (t ← t0 )
+
+
+.
+
+
+(44)
+
+p(N, t|N, t0 )
+It follows that for any target time t and any conditioning time t0 , the transition matrix Γ(t ← t0 )
+is a (column) stochastic matrix in the mathematical sense, meaning that its entries are all nonnegative real numbers,
+Γij (t ← t0 ) ≥ 0 [for all i, j ∈ C, t ∈ T , t0 ∈ T0 ],
+
+(45)
+
+and that its columns each sum to 1, as required in (28). The trivialization condition (29) on
+the transition map Γ then becomes the statement that the transition matrix Γ(t0 ← t0 ) for any
+conditioning time t0 is just the N × N identity matrix 1:
+
+
+
+
+1
+
+0
+ .
+
+Γ(t0 ← t0 ) = 1 ≡ 0 . .
+
+
+.
+
+
+(46)
+
+1
+Observe that the law of total probability (36) for any target time t and any conditioning time t′
+naturally takes the form of matrix multiplication:
+
+ 
+
+p(t) = Γ t ← t′ p t′
+for all t ∈ T , t′ ∈ T0 .
+
+3.3
+
+(47)
+
+Connections with Other Constructions
+
+There is a definite sense in which an indivisible stochastic process (C, T , T0 , Γ, p, A), as introduced in
+(24), provides a probabilistic extension of an indivisible dynamical system (X , T , f ), as introduced
+in (1). Indeed, if the set of conditioning times T0 contains only the initial time 0, and the transition
+map Γ : C 2 × T × T0 → [0, 1] from (25) outputs only the trivial probabilities 1 and 0, then Γ is
+effectively deterministic. In that case, one can naturally set X ≡ C and define a dynamical map
+f : X × T → X according to
+f (j, t) = i if and only if Γ((i, j), (t, 0)) = 1
+
+(48)
+
+[for all i, j ∈ X , t ∈ T ].
+An indivisible stochastic process is distinct from a mathematical structure already in the research
+13
+
+literature, called a stochastic dynamical system or a random dynamical system (Honerkamp 1996,
+Arnold 1998).
+• The definition of a random dynamical system starts with what this paper would call an
+indivisible dynamical system (X , T , f ), with T a monoid, and replaces the single dynamical
+map f with a probabilistic family or ensemble of dynamical maps {fω | ω ∈ Ω} that are indexed
+by a point ω in some sample space Ω. That is, a randomly sampled point ω in Ω picks out an
+entire dynamical map fω as a whole.
+• For any randomly sampled point ω and any fixed target time t, one can define a map
+fω,t : X → X
+
+(49)
+
+i 7→ fω,t (i) ≡ fω (i, t) [for all i ∈ X ].
+
+(50)
+
+by
+A random dynamical system is then assumed to satisfy an initial condition that generalizes
+(6),
+fω,0 = idX [for all ω ∈ Ω],
+(51)
+as well as a homogeneity property that generalizes (23),
+fω′ ,t⋆t′ = fθ(ω′ ,t′ ),t ◦ fω′ ,t′
+
+
+for all ω ′ ∈ Ω, t, t′ ∈ T .
+
+(52)
+
+Here θ : Ω × T → Ω is a map that is part of the definition of the random dynamical system,
+and specifies a deterministic rule for updating the sample point ω ′ and the dynamical map
+fω′ to accommodate replacing the original initial time 0 with the effectively new initial time
+t′ . That is, θ is necessary to account for any deterministic evolution in the underlying source
+of randomness itself.
+• It follows from the foregoing definitions that the conditional probability p(i, t|j, 0) for the
+system to be in its ith state at the target time t, given that the system is in its jth state at
+the initial time 0, is obtained by adding up the probabilities for all the points ω in the sample
+space Ω whose corresponding dynamical maps fω take the state j at the initial time 0 and
+yield the state i at the final time t:
+p(i, t|j, 0) = probability({ω ∈ Ω | fω,t (j) = i})
+
+(53)
+
+[for all i, j ∈ X , t ∈ T ].
+In a sense, the absolutely most general kind of stochastic mathematical structure is simply
+called a stochastic process, and essentially requires only the specification of a state space X , a set
+of target times T , an initial probability distribution p, and a set of one or more time-dependent
+14
+
+random variables A.6 Importantly, the definition of a stochastic process lacks the specification of
+a dynamical law. By requiring a dynamical law in the form of a transition map Γ, an indivisible
+stochastic process (C, T , T0 , Γ, p, A) is not quite as general as a stochastic process, but will still be
+general enough to encompass a large class of physical and mathematical models.
+In particular, one can regard any Markov chain as a special case of an indivisible stochastic
+process. The starting place is to assume that the set of target times T and the set of conditioning
+times T0 are identical and are both isomorphic to the integers, T = T0 ∼
+= Z, with each time t = n δt
+an integer number n ∈ Z of steps of some fixed, elementary time scale δt. One then further assumes
+that for each integer n, the time-dependent transition matrix Γ(n δt ← 0) originally defined in (44)
+can be expressed as the nth power of the transition matrix Γ(δt) ≡ Γ(δt ← 0) that implements the
+evolution for just the first time step δt:
+Γ(n δt ← 0) = [Γ(δt)]n
+
+[for all n ∈ Z].
+
+(54)
+
+More broadly, an indivisible stochastic process can therefore be understood as a kind of nonMarkovian generalization of a Markov chain.
+As this paper will also show, the class of indivisible stochastic processes essentially includes
+all quantum systems as well (at least those that have or can be approximated as having finitedimensional Hilbert spaces).
+
+3.4
+
+Composite Systems and Subsystems
+
+Introducing a notation of primes and tildes now to distinguish between different indivisible stochastic
+˜ T̃ , T̃0 , Γ̃, p̃, Ã) will be called a composite system if its
+processes, an indivisible stochastic process (C,
+configuration space C˜ is naturally expressible as a nontrivial Cartesian product of two sets C and C ′ :
+C˜ = C × C ′ .
+
+(55)
+
+A composite system has the following salient features.
+• Letting N denote the size of C, and letting N ′ denote the size of C ′ , the composite system’s
+configuration space C˜ has size Ñ ≡ N N ′ .
+• Labeling the elements of C by unprimed Latin letters i, j, . . . , and labeling the elements of C ′
+by primed Latin letters i′ , j ′ , . . . , the composite system’s transition map Γ̃ : C˜2 × T̃ × T̃0 → [0, 1]
+has individual values that will be denoted by
+
+
+
+i, i′ , j, j ′ , (t, t0 )
+
+ 
+≡ p̃ i, i′ , t| j, j ′ , t0
+
+Γ̃ii′ ,jj ′ (t ← t0 ) ≡ Γ̃
+
+[for all i, j ∈ C, i′ , j ′ ∈ C ′ , t ∈ T̃ , t0 ∈ T̃0 ].
+6
+
+See Rosenblatt (1962), Parzen (1962), Doob (1990), or Ross (1995) for textbook treatments.
+
+15
+
+(56)
+
+The normalization condition (28) on the transition map Γ̃ takes the form
+′
+
+N X
+N
+X
+
+(57)
+
+Γ̃ii′ ,jj ′ (t ← t0 ) = 1
+
+i=1 i′ =1
+
+[for all j ∈ C, j ′ ∈ C ′ , t ∈ T̃ , t0 ∈ T̃0 ].
+• The composite system’s probability distribution p̃ : C˜ × T̃ → [0, 1] has individual values at
+any fixed target time t that will be denoted by
+ 
+p̃ii′ (t) ≡ p i, i′ , t
+′
+
+(58)
+′
+
+[for all i ∈ C, i ∈ C , t ∈ T̃ ].
+The normalization condition (34) on the probability distribution p̃ takes the form
+′
+
+N X
+N
+X
+
+p̃ii′ (t) = 1 [for all t ∈ T̃ ],
+
+(59)
+
+i=1 i′ =1
+
+and the law of total probability (36) becomes
+′
+
+p̃ii′ (t) ≡
+
+N X
+N
+X
+
+
+
+Γ̃ii′ ,jj ′ t ← t′ p̃jj ′ t′
+
+(60)
+
+j=1 j ′ =1
+
+[for all i ∈ C, i′ ∈ C ′ , t ∈ T̃ , t′ ∈ T̃0 ].
+˜ T̃ , T̃0 , Γ̃, p̃, Ã) with configuration space C˜ = C × C ′ , as in (55),
+Given a composite system (C,
+the composite system’s set of target times T̃ trivially defines two sets of target times T and T ′
+according to
+T ≡ T ′ ≡ T̃ ,
+(61)
+and the composite system’s set of conditioning times T̃0 trivially defines two sets of conditioning
+times T0 and T0′ according to
+T0 ≡ T0′ ≡ T̃0 .
+(62)
+Meanwhile, the composite system’s probability distribution p̃ defines two probability distributions
+p : C × T → [0, 1] and p′ : C ′ × T ′ → [0, 1] according to the respective marginalization formulas
+′
+
+pi (t) ≡
+p′i′ (t) ≡
+
+N
+X
+i′ =1
+N
+X
+
+p̃ii′ (t) [for all i ∈ C, t ∈ T ],
+
+(63)
+
+p̃ii′ (t) [for all i′ ∈ C ′ , t ∈ T ′ ].
+
+(64)
+
+i=1
+
+Note that these two probability distributions p and p′ do not necessarily turn C and C ′ into indivisible
+16
+
+stochastic processes of their own, in the sense of (24), due to the generic lack of well-defined
+transition maps Γ : C 2 × T × T0 → [0, 1] and Γ′ : C ′2 × T ′ × T0′ → [0, 1]. Indeed, in place of the law
+of total probability (36), one instead has the relations
+′
+
+pi (t) ≡
+
+′
+
+N X
+N X
+N
+X
+
+
+
+Γ̃ii′ ,jj ′ t ← t′ p̃jj ′ t′
+
+(65)
+
+i′ =1 j=1 j ′ =1
+
+[for all i ∈ C, t ∈ T , t′ ∈ T0 ],
+p′i′ (t) ≡
+
+′
+N
+X N
+X N
+X
+
+
+
+Γ̃ii′ ,jj ′ t ← t′ p̃jj ′ t′
+
+(66)
+
+i=1 j=1 j ′ =1
+
+[for all i′ ∈ C ′ , t ∈ T ′ , t′ ∈ T0′ ].
+The two sets C and C ′ will be called the configuration spaces of subsystems of the composite system
+˜ T̃ , T̃0 , Γ̃, p̃, Ã).
+(C,
+
+3.5
+
+Unistochastic Processes
+
+Recall that an N × N matrix U with complex-valued entries is called unitary if it satisfies
+U † U = U U † = 1.
+
+(67)
+
+Here † denotes the adjoint operation, meaning complex conjugation combined with the transpose
+operation.
+A stochastic matrix X is called unistochastic if each of its entries Xij is the modulus-square
+|Uij |2 of the corresponding entry Uij of a unitary matrix U :
+
+|U11 |2 |U12 |2
+ 
+..
+ = |U |2
+.
+  21
+
+
+
+
+
+
+X11 X12
+
+..
+X=
+.
+X21
+XN N
+
+|UN N
+
+|2
+
+
+.
+
+
+(68)
+
+The study of unistochastic matrices was initiated in a 1954 paper (Horn 1954), which originally called
+them ‘ortho-stochastic matrices.’ Unistochastic matrices were given their modern name in 1989
+(Thompson 1989; Nylen, Tam, Hulig 1993; Bengtsson 2004), and today orthostochastic matrices
+refer to the special case in which U can be taken to be a real-orthogonal matrix, meaning a unitary
+matrix with entries that are all real-valued.
+Every unistochastic matrix is doubly stochastic or bistochastic, meaning that its columns and
+its rows each sum to 1.7 All 2 × 2 doubly stochastic matrices are unistochastic,8 but this equivalence
+P
+P
+P
+P
+2
+†
+2
+†
+Proof:
+i |Vij | =
+i Vij Vij = [V V ]jj = 1 and
+j |Vij | =
+j Vij Vij = [V V ]ii = 1, where overlines denote
+complex conjugation. QED
+
+8
+x 1−x
+Proof: Every 2 × 2 doubly stochastic matrix is of the form 1−x
+, where 0 ≤ x ≤ 1, and the matrix
+x
+ √
+
+√
+x − 1−x
+√
+√
+is
+easily
+seen
+to
+be
+unitary.
+QED
+1−x
+x
+7
+
+17
+
+does not extend beyond the 2 × 2 case.9 Moreover, beyond the 2 × 2 case, not every unistochastic
+matrix is orthostochastic.10
+An indivisible stochastic process (C, T , T0 , Γ, p, A) whose transition map Γ defines a unistochastic
+matrix Γ(t ← t0 ) at every target time t and conditioning time t0 will be called a unistochastic
+process. One of the main goals of this paper will be to establish that the study of indivisible
+stochastic processes essentially reduces to the study of unistochastic processes, which will also turn
+out to correspond to unitarily evolving quantum systems.
+
+4
+
+The Stochastic-Quantum Theorem
+
+4.1
+
+Statement of the Theorem
+
+Focusing on the case of indivisible stochastic processes with finite configuration spaces (leaving the
+more general case to future work), this paper’s next major goal will be to present a self-contained
+proof of the following theorem, which is a new result that implicitly also appeared in other work
+(Barandes 2025).
+The Stochastic-Quantum Theorem
+Every indivisible stochastic process
+can be regarded as a subsystem of a
+unistochastic process.
+
+(69)
+
+Remarkably, to study the class of indivisible stochastic process, this theorem implies that it suffices
+to restrict one’s attention to the subclass of unistochastic processes.
+
+4.2
+
+Corollaries of the Theorem
+
+The proof of the stochastic-quantum theorem (69) will involve the construction of a representation of
+the given indivisible stochastic process in the formalism of Hilbert spaces, and will show that every
+indivisible stochastic process corresponds to a unitarily evolving quantum system in a Hilbert space.
+One thereby turns some of the puzzling axiomatic ingredients of quantum theory—the complex
+numbers,11 Hilbert spaces, linear-unitary time evolution, and the Born rule in particular—into the
+output of a theorem.
+It follows from the stochastic-quantum theorem that all indivisible stochastic processes (at least
+0 1 1
+For example, the 3 × 3 doubly stochastic matrix 21 1 0 1 is provably not unistochastic.
+1 1 0
+
+
+1 1 1
+1 1 1
+10
+For example, the 3 × 3 matrix √13 1 z2 z2 is unitary for z = exp(2πi/3), so the 3 × 3 matrix 13 1 1 1 is
+9
+
+1 z
+
+1 1 1
+
+z
+
+unistochastic. But this unistochastic matrix is not orthostochastic, because there does not exist a set of three
+mutually orthogonal 3 × 1 column vectors that feature only 1s and −1s as entries.
+11
+Time-reversal transformations for quantum systems are carried out by anti-unitary operators, which take the
+general form V K, where V is unitary and K √
+is an abstract operator that carries out complex-conjugation. By
+definition, K 2 = 1 and Ki = −iK, where i ≡ −1 is the imaginary unit. One can therefore show that i, K, and
+iK generate a Clifford algebra called the pseudo-quaternions (Stueckelberg 1960). As a consequence, there is a sense
+in which quantum systems are actually defined over the pseudo-quaternions, rather than merely over the complex
+numbers, although only the complex numbers are typically used in the construction of observables.
+
+18
+
+those based on finite configuration spaces) can be modeled in terms of unitarily evolving quantum
+systems. From this perspective, unitarily evolving quantum systems actually represent the most
+general way to model a system with stochastic dynamical laws.
+As shown in other work (Barandes 2025), one can go in the other logical direction and show
+that any comprehensive quantum system that includes measuring devices and observers as part of
+the system can be modeled as an indivisible stochastic process. Altogether, one thereby arrives at
+an important new correspondence between indivisible stochastic processes and quantum systems,
+called the stochastic-quantum correspondence, that provides a new way to think about the physical
+meaning of quantum theory.
+
+4.3
+
+A Simple Example
+
+The notion of embedding an indivisible stochastic process into a unistochastic process does not
+always require an elaborate construction. As a simple example, consider a discrete Markovianhomogeneous dynamical system (X , T , f ) whose state space X has some finite size N , whose set
+of target times T is isomorphic to the integers Z under addition, and whose dynamical map f :
+X × T → X satisfies the appropriate version of the homogeneity property (23):
+ft+t′ = ft ◦ ft′
+
+
+
+for all t, t′ ∈ T ∼
+=Z .
+
+(70)
+
+Based on these definitions and assumptions, it follows from the homogeneity property and the
+trivialization condition f0 = idX from (6) that the time-dependent dynamical map ft is invertible
+for any time t ∈ T , with inverse given by
+ft−1 = f−t
+
+[for all t ∈ T ∼
+= Z].
+
+(71)
+
+Markovian-homogeneous dynamical systems of this kind provide a discretization of many of the
+kinds of deterministic, logically time-reversible systems that show up in classical physics.
+Letting δt be the elementary duration of a single time step, and letting n ∈ Z denote an integer
+number of time steps, the system’s specific state i at the time t = n δt can be identified with an N ×1
+column vector with a 1 in its ith entry and 0s in all its other entries. Moreover, the time-dependent
+dynamical map fn δt can be expressed as the nth power of a fixed permutation matrix Σ, meaning
+a matrix consisting of only 1s and 0s, with a single 1 in each row and in each column.
+Every permutation matrix is unitary, and is also unistochastic, because computing the modulussquares of 1s and 0s gives back 1s and 0s. Hence, a discrete Markovian-homogeneous dynamical
+system defined in this way is already a unistochastic process, and therefore trivially satisfies the
+stochastic-quantum theorem (69).
+Interestingly, there exists an analytic interpolation of this discrete-time unistochastic process
+that yields a corresponding continuous-time unistochastic process, at the cost of introducing nontrivial stochasticity into the intervals between the discrete time steps. This new unistochastic
+process is based on a time-dependent unistochastic matrix Γ(t ← 0) whose entries are the modulus19
+
+squares of the corresponding entries of the N × N unitary time-evolution operator defined by
+U (t ← 0) ≡ Σt/δt , and therefore satisfies Γ(n δt ← 0) = Σn for any integer n. One can even go on
+to define an N × N self-adjoint Hamiltonian H as the infinitesimal generator of U (t ← 0), so there
+is ultimately a Schrödinger equation underlying this system.12
+
+5
+
+Proof of the Theorem
+
+5.1
+
+The Time-Evolution Operator
+
+To commence the proof of the stochastic-quantum theorem (69), one starts with a given indivisible
+stochastic process (C, T , T0 , Γ, p, A) with a finite configuration space C of size N . Singling out one
+conditioning time t0 , which will be taken to be the initial time 0 for convenience, the non-negativity
+(45) of the system’s conditional transition probabilities, Γij (t ← 0) ≥ 0, means that each transition
+probability can be written as the modulus-square of a non-unique complex number Θij (t ← 0):
+Γij (t ← 0) = |Θij (t ← 0)|2
+
+[for all i, j ∈ C, t ∈ T ].
+
+(72)
+
+It is worth emphasizing that this formula is an identity, not a postulate. Any non-negative real
+number can be written non-uniquely as the modulus-square of a complex number.
+For each fixed target time t, the complex numbers Θij (t ← 0) collectively form their own N × N
+matrix Θ(t ← 0), which one can think of as a non-unique ‘potential matrix’ for Γij (t ← 0), and will
+be called the system’s time-evolution operator:
+
+
+Θ11 (t ← 0) Θ12 (t ← 0)
+
+..
+
+Θ(t ← 0) ≡ Θ21 (t ← 0)
+.
+
+
+
+.
+
+ΘN N (t ← 0)
+
+(73)
+
+(As a concession to terminological conventions, the terms ‘matrix’ and ‘operator’ will be used moreor-less interchangeably in what follows.)
+The normalization condition (28) on the system’s transition matrix Γ(t ← 0) then becomes the
+summation condition
+N
+X
+|Θij (t ← 0)|2 = 1 [for all j ∈ C, t ∈ T ],
+(74)
+i=1
+
+which can roughly be regarded as a generalization of a unitarity constraint. In keeping with the
+trivialization condition Γ(0 ← 0) = 1 from (46), the time-evolution operator Θ(0 ← 0) for t = 0
+12
+
+To define the unitary matrix Σt/δt , one starts by using the fact that every permutation matrix is also unitary
+to write the permutation matrix Σ as V † DV for some unitary matrix V and some diagonal matrix D, where the
+entries of D are the eigenvalues of Σ. Because Σ is unitary, its eigenvalues are all phase factors exp(iθm ), where
+m = 1, . . . , N , and where each phase θm is a real number. Setting all the eigenvalues to the power t/δt, so that they
+each take the new form exp(iθm t/δt), one ends up with the matrix Σt/δt ≡ V † Dt/δt V , which is still unitary and now
+depends analytically on the time parameter t. The quantum-theoretic Hamiltonian matrix H for this system then
+has energy eigenvalues defined by Em ≡ −ℏθm /δt for m = 1, . . . , N , and is diagonalized by the same unitary matrix
+V that diagonalizes Σ.
+
+20
+
+will be taken to be the N × N identity matrix 1:
+
+1 0
+ .
+..
+Θ(0 ← 0) ≡ 1 ≡ 
+0
+
+5.2
+
+
+
+.
+
+1
+
+(75)
+
+The Hilbert Space
+
+The time-evolution operator Θ(t ← 0) acts on an N -dimensional Hilbert space H defined as the
+space CN of N × 1 column vectors with complex-valued entries,
+(76)
+
+H ≡ CN ,
+
+together with the standard inner product v † w for all v, w ∈ CN . The standard orthonormal basis
+e1 , . . . , eN is defined by
+ 
+ 
+1
+0
+
+0
+0
+
+e1 ≡  ... ,
+
+...,
+
+0
+0
+
+eN ≡  ... .
+
+(77)
+
+0
+1
+
+These vectors are labeled as ei , where each value of i = 1, . . . , N denotes a configuration in the
+system’s configuration space C, so this basis will be called the system’s configuration basis.
+There exists an associated set of rank-one projectors P1 , . . . , PN defined by
+Pi ≡ ei e†i = diag(0, . . . , 0, 1, 0, . . . , 0) [for all i ∈ C],
+↑
+ith entry
+
+(78)
+
+and called configuration projectors. These configuration projectors P1 , . . . , PN form a projectionvalued measure (PVM) (Mackey 1952, 1957), meaning that they satisfy the conditions of mutual
+exclusivity,
+Pi Pj = δij Pi [for all i, j ∈ C],
+(79)
+with δij again the usual Kronecker delta, and completeness,
+N
+X
+
+Pi = 1,
+
+i=1
+
+with 1 again the N × N identity matrix.
+21
+
+(80)
+
+5.3
+
+The Dictionary
+
+It follows from a short calculation that the relationship Γij (t ← 0) = |Θij (t ← 0)|2 in the identity
+(72) can be expressed in terms of a matrix trace as
+Γij (t ← 0) = tr Θ† (t ← 0)Pi Θ(t ← 0)Pj
+
+(81)
+
+
+
+[for all i, j ∈ C, t ∈ T ].
+This ‘dictionary’ essentially translates between the theory of indivisible stochastic processes, as
+expressed by the left-hand side, and a corresponding Hilbert-space representation, as expressed by
+the right-hand side. This equation turns out to provide the foundation for a stochastic-quantum
+correspondence (Barandes 2025) and will play a crucial role in the proof of the stochastic-quantum
+theorem (69).
+
+5.4
+
+The Density Matrix
+
+Fixing the conditioning time t0 to be the initial time 0 and inserting the dictionary (81) into the
+law of total probability (33) yields the following equation:
+pi (t) = tr(Pi ρ(t)) [for all i ∈ C, t ∈ T ].
+
+(82)
+
+Here ρ(t), which will be called the system’s density matrix, is an N ×N time-dependent, self-adjoint,
+unit-trace, generically non-diagonal matrix defined for any target time t by
+ρ(t) ≡ Θ(t ← 0)ρ(0)Θ† (t ← 0),
+
+(83)
+
+where its value at the initial time 0 is the following N × N diagonal matrix:
+
+p1 (0) 0
+N
+X
+
+..
+
+ρ(0) ≡
+pj (0)Pj = diag(p1 (0), . . . , pN (0)) =  0
+.
+j=1
+
+
+
+.
+
+
+(84)
+
+pN (0)
+
+Importantly, one sees from this analysis that the linearity of the law of total probability (33) underlies
+the linearity of the relationship (83) between the system’s density matrix ρ(0) at the initial time 0
+and its density matrix ρ(t) at target times t.
+For any target time t, one can similarly express the expectation value (42) of a random variable
+A as
+⟨A(t)⟩ = tr(A(t)ρ(t)).
+(85)
+22
+
+Here A(t) denotes the N × N diagonal matrix
+
+A(t) ≡
+
+N
+X
+i=1
+
+a1 (t)
+
+
+ai (t)Pi = diag(a1 (t), . . . , aN (t)) = 
+ 0
+
+0
+..
+.
+
+
+
+.
+
+aN (t)
+
+(86)
+
+Observe, in particular, that the magnitudes a1 (t), . . . , aN (t) of the random variable A become the
+eigenvalues of the N × N matrix A(t).
+Notice also that the formula for the standalone probability pi (t) in (82) and the formula for the
+expectation value ⟨A(t)⟩ in (85) are both special cases of the Born rule.
+
+5.5
+
+An Aside on ‘Classical Wave Functions’
+
+Pausing for a moment, recall the smooth unistochastic interpolation of a discrete Markovianhomogeneous dynamical system described in Subsection 4.3. For that system, the unitary timeevolution operator U (t ← 0) ≡ Σt/δt trivializes to a permutation matrix Σn at every integer time step
+n δt. It follows that the system’s density matrix ρ(t), as defined in terms of its initial value ρ(0) from
+(83), reduces to a diagonal matrix ρ(n δt) at each integer time step. Taking the square root of each
+of its diagonal entries p1 (n δt), . . . , pN (n δt), and allowing for arbitrary phase factors, one obtains
+a ‘classical wave function’ with components Ψ1 (n δt), . . . , ΨN (n δt) satisfying |Ψi (n δt)|2 = pi (n δt)
+and capturing precisely the same information as the diagonal density matrix ρ(n δt).
+This classical wave function is the starting place for a representation of classical deterministic
+physics known popularly as the ‘Koopman-von Neumann’ formulation, due to its superficial resemblance to work by Koopman (1931) and von Neumann (1932a, 1932b) in the 1930s. However,
+as pointed out explicitly by Jordan and Sudarshan (1961), and in other work (Barandes 2026),
+Koopman and von Neumann were actually using Hilbert spaces to represent observables, rather
+than to represent probability distributions. The formulation of classical physics in terms of ‘classical
+wave functions’ is more properly due to Schönberg (1953), Loinger (1962), Della Riccia and Wiener
+(1966), and Sudarshan (1976).
+
+5.6
+
+The Kraus Decomposition
+
+Returning to the proof, fixing the target time t, and letting β denote an integer from 1 to N that
+will play a conceptually different role from a configuration index, let Kβ (t ← 0) denote the N × N
+matrix whose βth column agrees with the βth column of the time-evolution operator Θ(t ← 0), with
+0s in all its other entries:
+
+
+0 · · · 0 Θ1β (t ← 0) 0 · · · 0
+
+
+0 · · · 0 Θ2β (t ← 0) 0 · · · 0
+
+Kβ (t ← 0) =  .
+(87)
+..
+..
+..
+.. 
+.
+.
+.
+.
+.
+.
+.
+0 ···
+
+0 ΘN β (t ← 0) 0 · · ·
+23
+
+0
+
+That is, the entry in the ith row, jth column of Kβ (t ← 0) is given by
+Kβ,ij (t) ≡ (Θ(t ← 0)Pβ )ij ≡ δβj Θij (t) [for all β, i, j ∈ C, t ∈ T ].
+
+(88)
+
+It follows from the summation condition (74) on Θ(t ← 0) that these new matrices satisfy the Kraus
+condition:
+N
+X
+Kβ† (t ← 0)Kβ (t ← 0) = 1 [for all t ∈ T ].
+(89)
+β=1
+
+Moreover, one can write the dictionary (81) as
+Γij (t ← 0) =
+
+N
+X
+
+tr Kβ† (t ← 0)Pi Kβ (t ← 0)Pj
+
+
+
+(90)
+
+β=1
+
+[for all i, j ∈ C, t ∈ T ],
+and one can express the time-evolution rule (83) for the system’s density matrix as
+ρ(t) =
+
+N
+X
+
+Kβ (t ← 0)ρ(0)Kβ† (t ← 0).
+
+(91)
+
+β=1
+
+The matrices K1 (t ← 0), . . . , KN (t ← 0) are therefore Kraus operators (Kraus 1971), and (91) gives
+a Kraus decomposition of ρ(t).
+Abstracting these results, one obtains a completely positive trace-preserving (CPTP) map, or
+quantum channel,
+Et←0 : CN ×N → CN ×N ,
+(92)
+defined on the algebra CN ×N of N × N matrices over the complex numbers according to
+X 7→ Et←0 (X) ≡
+
+N
+X
+
+Kβ (t ← 0)XKβ† (t ← 0).
+
+(93)
+
+β=1
+
+5.7
+
+Dilation
+
+By the Stinespring dilation theorem (Stinespring 1955, Keyl 2002), the quantum channel (92) can
+be purified, meaning made into a form of unitary time evolution. Specifically, for some integer Ñ
+in the bounded interval
+N ≤ Ñ ≤ N 3 ,
+(94)
+where Ñ is an integer multiple of N , there exists an Ñ × Ñ unitary matrix Ũ (t ← 0) on a potentially
+enlarged or dilated Hilbert space
+H̃ ≡ CÑ
+(95)
+24
+
+such that the dictionary (81) can be written as13
+ 
+
+Γij (t ← 0) = tr tr′ Ũ † (t ← 0)[Pi ⊗ 1′ ]Ũ (t ← 0)[Pj ⊗ Pj′′ ]
+
+(96)
+
+[for all i, j ∈ C, t ∈ T ].
+The formula (96) involves a number of ingredients.
+• The dilated Hilbert space H̃ is defined as the tensor product
+H̃ ≡ H ⊗ H′ ,
+
+(97)
+
+where H ≡ CN is the system’s original Hilbert space (76), and where
+H′ ≡ CN
+
+′
+
+(98)
+
+is an ancillary Hilbert space whose dimension N ′ satisfies Ñ = N N ′ ≤ N 3 . That is, N ′ is an
+integer lying in the bounded interval
+1 ≤ N ′ ≤ N 2.
+
+(99)
+
+• The first trace tr(· · · ) in (96) denotes the partial trace over just the original Hilbert space
+H, and the second trace tr′ (· · · ) similarly denotes the partial trace over the ancillary Hilbert
+space H′ .
+• Importantly, for each fixed time t, Ũ (t ← 0) is an Ñ × Ñ unitary matrix that reduces to the
+Ñ × Ñ identity matrix Ũ (0 ← 0) = 1̃ at the initial time 0.
+• The symbol 1′ denotes the N ′ × N ′ identity matrix on the ancillary Hilbert space H′ .
+• Letting e′1 , . . . , e′N ′ denote the standard orthonormal basis for the ancillary Hilbert space H′ ,
+in analogy with the configuration basis (77) for the system’s original Hilbert space H, and
+letting the primed Latin letters i′ , j ′ , . . . each denote an element of an ancillary configuration
+13
+
+From the starting assumptions presented here, one can sketch the following proof: Given N × N Kraus matrices
+Kβ (t ← 0), with β = 1, . . . , N , define an N 3 × N 2 matrix Ṽ (t) according to Ṽ(iβm)(jl) (t ← 0) ≡ Kβ,ij (t ← 0)δlm ,
+treating (iβm) as the first index of Ṽ (t ← 0) and treating (jl) as its second index. One can show that this matrix
+satisfies Ṽ † (t ← 0)Ṽ (t ← 0) = 1N 2 ×N 2 , so it defines a partial isometry, which can always be extended to a unitary
+N 3 × N 3 matrix Ũ(iβm)(ja) (t ← 0) by adding N 3 − N 2 additional columns that are mutually orthogonal with each
+other and with the previous N 2 columns already in Ṽ (t ← 0), where the new index a runs through N 2 possible
+values. These additional columns can always be chosen so that at the initial time 0, where V (0 ← 0) = 1 is the
+3
+3
+N × N identity matrix, they make Ũ (0 ← 0) coincide with the
+The last step is to show
+P N × N identity matrix.
+P
+that Ũ (t ← 0) satisfies (96), whose right-hand side reduces to β,m |Ũ(iβm)(jj ′ ) (t ← 0)|2 = β |Kβ,ij (t ← 0)|2 . QED
+
+25
+
+space C ′ consisting of the integers from 1 to N ′ , the symbol Pi′′ denotes the rank-one projector
+Pi′′ ≡ e′i′ e′†
+i′ = diag(0, . . . , 0, 1, 0, . . . , 0)
+
+(100)
+
+↑
+
+i′ th entry
+
+
+
+for all i′ ∈ C ′ ,
+which is an N ′ × N ′ diagonal matrix with a 1 in its i′ th diagonal entry and 0s in all its
+other entries. These projectors form a projection-valued measure (PVM) on H′ satisfying the
+conditions of mutual exclusivity,
+Pi′′ Pj′′ = δi′ j ′ Pi′′
+and completeness,
+
+
+
+for all i′ , j ′ ∈ C ′ ,
+
+(101)
+
+′
+
+N
+X
+
+Pi′′ = 1′ .
+
+(102)
+
+i′ =1
+
+• Note that the left-hand side of (96) is insensitive to the specific choice of j ′ ∈ C ′ on the
+right-hand side.
+Extending the foregoing construction, and fixing the target time t, one obtains an Ñ × Ñ
+transition matrix given by the new dictionary
+˜ Ũ † (t ← 0)P̃ii′ Ũ (t ← 0)P̃jj ′
+Γ̃ii′ ,jj ′ (t ← 0) ≡ tr
+
+
+for all i, j ∈ C, i′ , j ′ ∈ C ′ , t ∈ T .
+
+
+
+(103)
+
+Here the trace is now over the dilated Hilbert space H̃ defined in (95), and
+P̃ii′ ≡ Pi ⊗ P̃i′
+
+
+
+for all i ∈ C, i′ ∈ C ′
+
+(104)
+
+defines a rank-one projector on H̃.
+Unfolding the notation, the dilated dictionary (103) reduces to the statement that
+Γ̃ii′ ,jj ′ (t ← 0) = |Ũii′ ,jj ′ (t ← 0)|2
+
+
+for all i, j ∈ C, i′ , j ′ ∈ C ′ , t ∈ T .
+
+(105)
+
+That is, each entry Γ̃ii′ ,jj ′ (t ← 0) of the Ñ × Ñ transition matrix Γ̃(t) is the modulus-square of
+the corresponding entry Ũii′ ,jj ′ (t ← 0) of an Ñ × Ñ unitary matrix Ũ (t ← 0). Again, a stochastic
+matrix with this special feature is called a unistochastic matrix.
+
+5.8
+
+The Dilated Indivisible Stochastic Process
+
+˜ T̃ , T̃0 , Γ̃, p̃, Ã) in the following way.
+One can now define a dilated indivisible stochastic process (C,
+26
+
+• Let the dilated system’s configuration space C˜ be defined as the Cartesian product
+C˜ ≡ C × C ′ ,
+
+(106)
+
+where C is the original system’s configuration space, with N elements labeled by unprimed
+Latin letters i, j, . . . , and where C ′ is the configuration space of an ancillary subsystem, with
+N ′ elements labeled by primed Latin letters i′ , j ′ , . . . .
+• Let the dilated system’s set of target times T̃ be the original system’s set of target times T :
+T̃ ≡ T .
+
+(107)
+
+• Let the dilated system’s set of conditioning times T̃0 be the singleton set {0}.
+• Let Γ̃ : C˜2 × T̃ × {0} → [0, 1] be the transition map defined according to the dilated dictionary
+(105). Then for each target time t, the Ñ × Ñ matrix Γ̃(t ← 0) is unistochastic. Moreover,
+by construction, Γ̃(t ← 0) satisfies the marginalization condition
+′
+
+N
+X
+
+Γ̃ii′ ,jj ′ (t ← 0) = Γij (t ← 0)
+
+(108)
+
+i′ =1
+
+
+
+for all i, j ∈ C, j ′ ∈ C ′ , t ∈ T ,
+where, as in (96), the value of j ′ ∈ C ′ is irrelevant.
+• Let the map p̃ : C˜ → [0, 1] be the probability distribution defined by
+p̃ii′ (t) ≡
+
+N
+X
+
+Γ̃ii′ ,jj ′ (t ← 0)pj (0)
+
+(109)
+
+j=1
+
+
+
+
+for all i ∈ C, i′ , j ′ ∈ C ′ , t ∈ T .
+
+It follows from the marginalization condition (108), together with the law of total probability
+(33), that
+N′
+X
+p̃ii′ (t) = pi (t) [for all i ∈ C, t ∈ T ],
+(110)
+i′ =1
+
+as in (63).
+• Let the algebra Ã of random variables be the set of all maps of the form Ã : C˜ × T̃ → R.
+˜ T̃ , T̃0 , Γ̃, p̃, Ã) is a composite unistochastic process, and that the
+These results establish that (C,
+original indivisible stochastic process (C, T , T0 , Γ, p, A) can be regarded as one of its subsystems.
+This conclusion completes the proof of the stochastic-quantum theorem (69). QED
+27
+
+5.9
+
+The Corresponding Quantum System
+
+˜ T̃ , T̃0 , Γ̃, p̃, Ã) is a quantum system based on
+Corresponding to the dilated unistochastic process (C,
+a Hilbert space H̃ of dimension Ñ ≤ N 3 , with linear-unitary time evolution encoded in the unitary
+time-evolution operator Ũ (t ← 0).
+Unistochastic matrices are not generally orthostochastic, meaning that they are not guaranteed
+to be expressible in terms of real-orthogonal matrices. As a consequence, if one is given an indivisible
+stochastic process whose N × N transition matrix Γ(t ← 0) is already unistochastic, then there is no
+guarantee that the corresponding N × N unitary time-evolution operator U (t ← 0) can be assumed
+to be a real-orthogonal matrix. The stochastic-quantum correspondence therefore implies that in
+order to provide Hilbert-space representations for the most general kinds of indivisible stochastic
+processes, the complex numbers C will be an important feature of quantum theory.
+Whether in that case or more generally, of course, one is always free to start with an N × N
+time-evolution operator Θ(t ← 0) in (72) whose individual entries are all real. With that choice, the
+Ñ × Ñ unitary time-evolution operator Ũ (t ← 0) obtained from the Stinespring dilation theorem
+will likewise be real, and will therefore be an orthogonal matrix.
+However, it is important to keep in mind that from the point of view of the stochastic-quantum
+correspondence, the Hilbert-space representations of a given indivisible stochastic process are convenient fictions, and so one is entirely free to assume that they involve the complex numbers anyway.
+Assuming that a given choice of Hilbert-space representation is defined over the complex numbers,
+rather than merely over the real numbers, allows one to take advantage of the spectral theorem,
+eigenvectors of the time-evolution operator Ũ (t ← 0), and anti-unitary operators. Assuming appropriate smoothness conditions in time, one can further make use of a self-adjoint Hamiltonian
+H̃(t) with real-valued energy eigenvalues, as well as the Schrödinger equation. To the extent that
+these mathematical constructs are often taken by textbooks to be indisputable features of quantum
+systems, the complex numbers become an unavoidable part of quantum theory.14
+
+6
+
+Discussion and Future Work
+
+The unitarily evolving quantum system that lies on the other side of the stochastic-quantum correspondence is not limited to a commutative algebra of observables represented by operators that are
+diagonal in the configuration basis.
+14
+
+Even if one assumes that a given choice of Hilbert-space representation is defined over the complex numbers,
+√ one
+can always double the dimension of the Hilbert space from N to 2N and represent the imaginary unit i ≡ −1 by
+the 2 × 2 real matrix ( 01 −1
+0 ), in which case all N × N unitary matrices become 2N × 2N real orthogonal matrices
+(Myrheim 1999). Interestingly, one can then also represent the complex-conjugation operation K needed for antiunitary operators as a 2 × 2 real matrix ( 01 10 ), which happens to coincide with the first Pauli sigma matrix σx
+(Stueckelberg 1960). However, this approach still ultimately preserves the algebraic structure of the complex numbers
+in the Hilbert space, in the sense that they will correspond to a subalgebra of matrices on the overall Hilbert space
+that commute with the Hamiltonian and all the system’s observables. Hence, this approach does not truly eliminate
+the complex numbers from the Hilbert-space formalism of quantum theory. Moreover, using this ‘real’ representation
+means that the Hilbert spaces of composite systems will not factorize as neatly into Hilbert spaces for their constituent
+subsystems.
+
+28
+
+Indeed, as explained in other work (Barandes 2025), one can model the quantum measurement
+process of an observable represented by an arbitrary self-adjoint operator in terms of a unistochastic
+process that contains a subject system, a measuring device, and an environment, all as explicitly
+defined subsystems. By taking the measuring device’s allowed configurations to correspond to
+definite readings of outcomes, and by taking the transition matrix for the overall unistochastic
+process to be based on precisely the type of unitary time-evolution operator employed in standard
+textbook treatments of the measurement process, one inevitably finds that the measuring device
+ends up in one of its measurement-reading configurations with a stochastic probability given by the
+general form of the Born rule. Hence, in principle, one has access to a quantum system’s entire
+noncommutative algebra of observables.
+In essence, the stochastic-quantum correspondence therefore suggests that every quantum system
+may ultimately be an indivisible stochastic process in disguise. From this standpoint, the usual
+Hilbert-space formulation is then just a convenient mathematical layer on top of a system evolving
+stochastically along some trajectory through a configuration space in a highly non-Markovian way.
+With the stochastic-quantum correspondence in hand, one can refer other exotic features of
+quantum systems back to their associated indivisible stochastic processes to give those features
+a more physically transparent interpretation. For example, interference and entanglement can be
+understood as artifacts of the generic indivisibility of the stochastic dynamics. Moreover, from
+the perspective of this stochastic-quantum correspondence, what gives quantum computers their
+possible advantage over classical computers is their access to dynamical laws that are indivisible,
+and therefore extremely non-Markovian.
+This overall approach to quantum foundations therefore sheds new light on some of the strangest
+features of quantum theory, in addition to suggesting novel applications of quantum computers.
+This approach might even provide a helpful stepping stone for the development of self-consistent
+generalizations of quantum theory itself.
+
+Acknowledgments
+The author would like to thank Scott Aaronson, Emily Adlam, David Baker, Craig Callender, Iris
+Cong, Jenann Ismael, David Kagan, Alex Meehan, Logan McCarty, Wayne Myrvold, Jill North, and
+Noel Swanson for helpful conversations. This research was supported by the American Institute of
+Mathematics.
+
+References
+[1] R. Devaney. “An Introduction to Chaotic Dynamical Systems”. 1989.
+[2] S. H. Strogatz. Nonlinear Dynamics and Chaos. Westview Press, 1994.
+[3] A. Katok and B. Hasselblatt. Introduction to the Modern Theory of Dynamical Systems. Cambridge University Press, 1995.
+29
+
+[4] P. A. M. Dirac. The Principles of Quantum Mechanics. Oxford University Press, 1st edition,
+1930.
+[5] J. von Neumann. Mathematische Grundlagen der Quantenmechanik. Berlin: Springer, 1932.
+[6] P. A. M. Dirac. “The Lagrangian in Quantum Mechanics”. Physikalische Zeitschrift der Sowjetunion, 3(1):64–72, 1933.
+[7] R. P. Feynman. The Principle of Least Action in Quantum Mechanics. PhD thesis, Princeton
+University, Princeton, NJ, 1942.
+[8] R. P. Feynman. “Space-Time Approach to Non-Relativistic Quantum Mechanics”. Reviews of
+Modern Physics, 20(2):367, April 1948. doi:10.1103/RevModPhys.20.367.
+[9] E. P. Wigner. “On the Quantum Correction for Thermodynamic Equilibrium”. Physical Review,
+40(5):749–759, June 1932. doi:10.1103/PhysRev.40.749.
+[10] J. E. Moyal. “Quantum Mechanics as a Statistical Theory”. Mathematical Proceedings of the Cambridge Philosophical Society, 45(1):99–124, January 1949. doi:10.1017/
+S0305004100000487.
+[11] J. R. Glick and C. Adami. “Markovian and Non-Markovian Quantum Measurements”. Foundations of Physics, July 2020. arXiv:1701.05636, doi:10.1007/s10701-020-00362-4.
+[12] H. Everett III. “The Theory of the Universal Wave Function”. Unpublished draft Ph.D. thesis
+(137 pp.), Princeton University, 1956.
+[13] E. P. Wigner. “Remarks on the Mind-Body Question”. In I. J. Good, editor, The Scientist
+Speculates, pages 284—302. Heinemann, 1961.
+[14] M. M. Wolf and J. I. Cirac. “Dividing Quantum Channels”. Communications in Mathematical
+Physics, 279:147–168, 2008. arXiv:math-ph/0611057, doi:10.1007/s00220-008-0411-y.
+[15] D. T. Gillespie. “Describing the State of a Stochastic Process”. American Journal of Physics,
+66(6):533–536, June 1998. doi:10.1119/1.18895.
+[16] D. T. Gillespie. “Non-Markovian Stochastic Processes”. In AIP Conference Proceedings, Volume
+511, pages 49–56. American Institute of Physics, July 2000. doi:10.1063/1.60002.
+[17] J. Honerkamp. Stochastic Dynamical Systems: Concepts, Numerical Methods, Data Analysis.
+Wiley-VCH, 1996.
+[18] L. Arnold. Random Dynamical Systems. Springer, 1998.
+[19] M. Rosenblatt. Random Processes. Oxford University Press, 1962.
+[20] E. Parzen. Stochastic Processes. Holden-Day, 1962.
+30
+
+[21] J. L. Doob. Stochastic Processes. Wiley-Interscience, 1990.
+[22] S. Ross. Stochastic Processes. John Wiley and Sons, 2nd edition, 1995.
+[23] A. Horn. “Doubly Stochastic Matrices and the Diagonal of a Rotation Matrix”. American
+Journal of Mathematics, 76(3):620–630, 1954. doi:10.2307/2372705.
+[24] R. C. Thompson. “Lecture Notes from a Johns Hopkins University Lecture Series”. Unpublished
+lecture notes, 1989.
+[25] P. Nylen, T.-Y. Tam, and F. Uhlig. “On the Eigenvalues of Principal Submatrices of Normal,
+Hermitian and Symmetric Matrices”. Linear and Multilinear Algebra, 36(1):69–78, 1993. doi:
+10.1080/03081089308818276.
+[26] I. Bengtsson. “The Importance of Being Unistochastic”, March 2004. URL: https://arxiv.
+org/abs/quant-ph/0403088, arXiv:quant-ph/0403088v1.
+[27] J. A. Barandes. “The Stochastic-Quantum Correspondence”. Philosophy of Physics, 3(1):8,
+June 2025. arXiv:2302.10778, doi:10.31389/pop.186.
+[28] E. C. G. Stueckelberg. “Quantum Theory in Real Hilbert Space”. Helvetica Physica Acta,
+33(4):727–752, 1960. URL: https://www.e-periodica.ch/digbib/view?pid=hpa-001:1960:
+33::715#735.
+[29] G. W. Mackey. “Induced Representations of Locally Compact Groups I”. Annals of Mathematics, 55(1):101–139, 1952. URL: https://www.jstor.org/stable/1969423, doi:10.2307/
+1969423.
+[30] G. W. Mackey. “Quantum Mechanics and Hilbert Space”. American Mathematical Monthly,
+64(8):45–57, 1957. URL: https://www.jstor.org/stable/2308516, doi:10.2307/2308516.
+[31] B. O. Koopman. “Hamiltonian Systems and Transformations in Hilbert Space”. Proceedings of
+the National Academy of Sciences, 17(5):315–318, 1931. doi:10.1073/pnas.17.5.315.
+[32] J. von Neumann. “Zur Operatorenmethode In Der Klassischen Mechanik”. Annals of Mathematics, 33(3):587–642, 1932. doi:10.2307/1968537.
+[33] J. von Neumann. “Zusatze Zur Arbeit ‘Zur Operatorenmethode...’ ”. Annals of Mathematics,
+33(4):789–791, 1932. doi:10.2307/1968225.
+[34] T. F. Jordan and E. C. G. Sudarshan. “Dynamical Mappings of Density Operators in Quantum
+Mechanics”. Journal of Mathematical Physics, 2(6):772–775, 1961. URL: https://scitation.
+aip.org/content/aip/journal/jmp/2/6/10.1063/1.1724221, doi:10.1063/1.1724221.
+[35] J. A. Barandes. “The History of Hilbert-Space Formulations of Classical Physics”. The European
+Physical Journal H, 51(1):1, January 2026. doi:10.1140/epjh/s13129-025-00113-x.
+31
+
+[36] M. Schönberg. “Application of Second Quantization Methods to the Classical Statistical Mechanics (II)”. Il Nuovo Cimento, 10(4):419–472, April 1953. doi:10.1007/BF02781980.
+[37] A. Loinger. “Galilei Group and Liouville Equation”. Annals of Physics, 20(1):132–144, 1962.
+doi:10.1016/0003-4916(62)90119-7.
+[38] G. Della Riccia and N. Wiener. “Wave Mechanics in Classical Phase Space, Brownian Motion,
+and Quantum Theory”. Journal of Mathematical Physics, 7(8):1372–1383, August 1966. doi:
+10.1063/1.1705047.
+[39] E. C. G. Sudarshan. “Interaction between Classical and Quantum Systems and the Measurement of Quantum Observables”. Pramana, 6(3):117–126, March 1976. doi:10.1007/
+BF02847120.
+[40] K. Kraus. “General State Changes in Quantum Theory”. Annals of Physics, 64(2):311–335, June
+1971. URL: https://www.sciencedirect.com/science/article/pii/0003491671901084,
+doi:10.1016/0003-4916(71)90108-4.
+[41] W. F. Stinespring. “Positive Functions on C*-algebras”. Proceedings of the American Mathematical Society, 6(2):211–216, April 1955. doi:10.2307/2032342.
+[42] M. Keyl. “Fundamentals of Quantum Information Theory”. Physics Reports, 369(5):431–548,
+October 2002. arXiv:0202122, doi:10.1016/S0370-1573(02)00266-1.
+[43] J. Myrheim. “Quantum Mechanics on a Real Hilbert Space”. 1999. URL: https://arxiv.
+org/abs/quant-ph/9905037, arXiv:quant-ph/9905037.
+
+32
+
+

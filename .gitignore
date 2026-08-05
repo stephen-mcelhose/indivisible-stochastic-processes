@@ -1,0 +1,7 @@
+# Go
+*.test
+*.out
+/vendor/
+
+# Wiki raw PDFs — source papers, not version-controlled
+wiki/raw/*.pdf

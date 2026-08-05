@@ -1,0 +1,2177 @@
+The Stochastic-Quantum Correspondence
+Jacob A. Barandes∗†
+
+arXiv:2302.10778v3 [quant-ph] 30 Jul 2025
+
+June 30, 2025
+
+Abstract
+This paper argues that every quantum system can be understood as a sufficiently general
+kind of stochastic process unfolding in an old-fashioned configuration space according to ordinary notions of probability. This argument is based on an exact correspondence between the
+class of ‘indivisible’ stochastic processes and quantum theory. This new stochastic-quantum
+correspondence demotes the wave function from a primary ontological ingredient to a secondary
+mathematical tool, and yields a deflationary account of exotic quantum phenomena, such asinterference, decoherence, entanglement, noncommutative observables, and wave-function collapse.
+At a more practical level, the stochastic-quantum correspondence leads to a novel reconstruction of quantum theory, alongside the Hilbert-space, path-integral, and quasiprobability representations, and also provides a framework for using Hilbert-space methods to formulate highly
+generic, non-Markovian types of stochastic dynamics, with potential applications throughout
+the sciences.
+
+1
+
+Introduction
+
+The theory of stochastic processes describes the phenomenological behavior of systems with definite
+configurations that evolve probabilistically in time. Quantum theory is a comprehensive mathematical apparatus for making measurement predictions when taking into account the microscopic
+constituents of various kinds of physical systems, from subatomic particles to superconductors. At
+an empirical level, both theories involve probabilities, and at the level of formalism, both employ
+vectors and matrices.
+The primary goal of this paper is to introduce an exact correspondence between a highly general
+class of stochastic processes and quantum theory, within which measuring devices and observers
+are incorporated as ordinary subsystems. This stochastic-quantum correspondence takes the form
+∗
+Departments of Philosophy and Physics,
+Harvard University,
+Cambridge,
+MA 02138;
+jacob_barandes@harvard.edu
+†
+This manuscript is the accepted version, as published in the journal Philosophy of Physics
+(DOI:10.31389/pop.186).
+Some material that was removed since Version 1 has been incorporated into
+arxiv:2507.21192.
+
+1
+
+of a simple ‘dictionary’ expressing any time-dependent stochastic matrix in terms of a suitable
+combination of Hilbert-space ingredients.
+From a practical standpoint, the stochastic-quantum correspondence provides a systematic
+framework for constructing highly generic forms of stochastic dynamics, much as the Lagrangian
+and Hamiltonian formulations of classical mechanics provide systematic frameworks for constructing
+deterministic dynamics. Potential applications range from turbulence to finance, to name just two
+examples. Importantly, the stochastic-quantum correspondence does not require assuming that the
+stochastic dynamics in question can be modeled as a Markov chain.
+Taking a more foundational perspective, this paper also uses the stochastic-quantum correspondence to show that physical models based on old-fashioned configuration spaces and ordinary
+forms of probability, combined with stochastic dynamics, can replicate all the empirical predictions
+of textbook quantum theory—including interference, decoherence, entanglement, noncommutative
+observables, and wave-function collapse—without relying on the austere and metaphysically opaque
+Dirac-von Neumann axioms (Dirac 1930, von Neumann 1932). In this alternative approach, a given
+system moves stochastically along a physical trajectory in a prosaic, classical-looking configuration space. The ingredients of the Hilbert-space formulation, including the wave function, then go
+the way of the luminiferous aether of 19-century electromagnetism—they are no longer primary or
+ontological features of the theory.1
+At the very least, this approach yields a new formulation of quantum theory, one that is based
+on a picture of stochastic systems evolving in configuration spaces within the framework of ordinary
+probability theory. This formulation therefore joins a list of ways to formulate quantum systems that
+include the traditional Hilbert-space formulation (Dirac 1930, von Neumann 1932), the path-integral
+formulation (Dirac 1933, Feynman 1942, Feynman 1948), and the quasi-probability formulation
+(Wigner 1932, Moyal 1949). As noted by Feynman (1948), “there is a pleasure in recognizing old
+things from a new point of view,” and “there is always the hope that the new point of view will
+inspire an idea for the modification of present theories, a modification necessary to encompass
+present experiments.”
+The present work is not continuous with earlier efforts to identify a fundamental relationship that
+connects stochastic processes and quantum theory. The most well-known of these approaches are due
+to Bopp (1947, 1952, 1953), Fényes (1952), and Nelson (1967, 1985). For a contemporary example,
+see Friederich (2024). Altogether different are stochastic-collapse models (Ghirardi, Remini, Weber
+1986; Bassi, Ghirardi 2003), in which a quantum system’s wave function or density matrix is assumed
+to experience stochastic fluctuations through time.
+Section 2 will start with the definition of an indivisible stochastic process, along with introducing
+the key distinction between divisible and indivisible dynamics. Section 3 will describe the stochasticquantum correspondence in detail, including the notion of a division event. Section 4 will provide
+a detailed treatment of the measurement process, which will entail introducing the notion of an
+emergeable, and then turn to a larger analysis of the measurement problem and the uncertainty
+1
+
+For a discussion of some of the outstanding problems in the philosophy of quantum theory, see Myrvold (2022).
+For an extensive analysis of the role of the wave function in quantum theory, see Ney, Albert (2013).
+
+2
+
+principle. Section 5 will conclude the paper with a brief discussion, which will include identifying a
+fundamental category problem in textbook versions of quantum theory, as well as describe several
+open questions to be addressed in future work.
+
+2
+
+Indivisible Stochastic Processes
+
+2.1
+
+Basic definitions
+
+An indivisible stochastic process 2 will be defined as a model consisting of two basic ingredients: a
+configuration space C; and a dynamical law in the form of a family of transition maps Γt←t0 that act
+linearly on probability distributions over C at times t0 from some index set, called conditioning times,
+to yield corresponding probability distributions over C at times t from some possibly distinct index
+set, called target times. The configuration space C (the kinematics) and the transition maps Γt←t0
+(the dynamics) will constitute the fixed features of the model, whereas the probability distributions
+will be contingent features allowed to vary from one physical instantiation or run of the model to
+another.
+For the purposes of this paper, the set of target times t will usually be assumed to be isomorphic
+to the real line R, up to a choice of measurement units. The set of conditioning times t0 will be
+assumed to contain at least one element, which can be taken to be the “initial time” 0 without
+loss of generality. Note that the target time t is treated here as a real-valued variable that can be
+zero, positive, or negative, so there is no assumption of any fundamental breaking of time-reversal
+invariance. The choice of conditioning times might appear to single out the initial time 0 as a special
+time, but Subsection 3.7 will show that for systems in sufficiently strong contact with a repeatedly
+eavesdropping environment, as would be the case for generic macroscopic systems, the initial time
+0 will typically be only one of many conditioning times that play a similar role.
+The formalism for an indivisible stochastic process is easiest to express in the case in which
+the system’s configuration space C ≡ {1, . . . , N } has a finite number3 N of configurations labeled
+by positive integers 1, . . . , N , perhaps under a suitable form of coarse-graining. In that case, the
+system’s standalone probabilities at a conditioning time t0 can be denoted by pj (t0 ), the standalone
+probabilities at a target time t can be denoted by pi (t), and the transition maps Γt←t0 consist of
+conditional probabilities
+Γij (t ← t0 ) ≡ p(i, t|j, t0 ),
+(1)
+each of which is the conditional probability for the system to be in its ith configuration at the
+target time t, given that the system is in its jth configuration at the conditioning time t0 . Being
+2
+For pedagogical treatments of the theory of stochastic processes, see the textbooks by Rosenblatt (1962), Parzen
+(1962), Doob (1990), or Ross (1995).
+3
+All the formulas ahead can be extended to systems with continuous configuration spaces. For ease of exposition,
+the finite, discrete case will be assumed going forward. Bear in mind that “finite” can be extremely large, and “discrete”
+can be well below any feasible experimental sensitivity or resolution.
+
+3
+
+probabilities, these quantities satisfy the usual non-negativity conditions
+pj (t0 ), pi (t), Γij (t ← t0 ) ≥ 0,
+
+(2)
+
+as well as the normalization conditions
+N
+X
+j=1
+
+pj (t0 ) =
+
+N
+X
+
+pi (t) =
+
+i=1
+
+N
+X
+
+Γij (t ← t0 ) = 1.
+
+(3)
+
+i=1
+
+Then from the law of total probability, or marginalization, pi (t) =
+the linear relationship
+N
+X
+pi (t) =
+Γij (t ← t0 )pj (t0 ),
+
+PN
+
+j=1 p(i, t|j, t0 )pj (t0 ), one has
+
+(4)
+
+j=1
+
+where the standalone probabilities pj (t0 ) at the conditioning time t0 are assumed to be arbitrary
+and contingent, and can therefore be freely adjusted without altering the conditional probabilities
+Γij (t ← t0 ), which are regarded as fixed features of the model.
+Let p(t0 ) denote an N × 1 probability vector whose entries are given by the standalone probabilities pj (t0 ), p(t) denote the analogous N × 1 probability vector with entries given by pi (t), and
+Γ(t ← t0 ) denote the N × N time-dependent transition matrix consisting of the conditional probabilities Γij (t ← t0 ). Then one can naturally recast the linear marginalization relationship (4) in
+matrix form as
+p(t) = Γ(t ← t0 )p(t0 ).
+(5)
+The non-negativity and normalization conditions on the time-dependent transition matrix Γ(t ← t0 )
+identify it as a (column) stochastic matrix for each pair of times t and t0 . On physical grounds,
+Γ(t ← t0 ) will be assumed to satisfy the continuity condition that in the limit t → t0 , it approaches
+its value Γ(t0 ← t0 ), which will be taken to be the N × N identity matrix 1 ≡ diag(1, . . . , 1).
+Crucially, the transition matrix Γ(t ← t0 ) will not be assumed to be ‘divisible,’ a term that
+seems to have originated in the research literature in a 2008 paper by Wolf and Cirac (2008) in
+the context of quantum channels.4 That is, Γ(t ← t0 ) will generically be indivisible (Milz, Modi
+2021), meaning that for intermediate times t′ satisfying t > t′ > t0 , there will not generally exist a
+genuinely stochastic matrix Γ̃(t ← t′ ) satisfying the composition law or divisibility condition
+
+
+Γ(t ← t0 ) = Γ̃ t ← t′ Γ t′ ← t0 .
+
+(6)
+
+In particular, the stochastic process based on the transition matrix Γ(t ← t0 ) will generically fail to
+be Markovian, so its dynamical laws will not be iterative over time in the sense of repeated matrix
+multiplication ΓΓ · · · Γ, and the model will also lack specific dynamical laws describing transitions
+4
+
+Note that this notion of divisibility is conceptually distinct from the much older concept of infinite divisibility,
+which refers to a probability distribution that can be expressed as the probability distribution of a sum of any integer
+number of independent and identically distributed random variables.
+
+4
+
+between arbitrarily chosen intermediate times.
+For small configuration spaces, it is easy to devise smooth, time-dependent, non-Markovian,
+indivisible transition matrices. Examples include 2 × 2 transition matrices of the form
+Γ(t ← 0) ≡
+
+!
+f (t)
+1 − f (t)
+1 − f (t)
+f (t)
+
+(7)
+
+
+for f (t) ≡ exp −t2 /τ 2 , with τ a constant with units of time, or for f (t) ≡ cos2 ωt, with ω a
+constant with units of inverse-time. These two time-dependent transition matrices are provably
+indivisible, because any matrix Γ̃(t ← t′ ) satisfying the divisibility condition above would need to
+have negative entries for at least some pairs of times t and t′ , and would therefore not be a genuine
+stochastic matrix.
+Next, consider a random variable A(t) with (not necessarily distinct) real-valued magnitudes
+a1 (t), . . . , aN (t) determined by the system’s configuration i = 1, . . . , N and possibly also depending
+explicitly on the time t. The expectation value ⟨A(t)⟩ is then defined as the statistical average of
+A(t) over the system’s standalone probability distribution at t:
+⟨A(t)⟩ ≡
+
+N
+X
+
+ai (t)pi (t).
+
+(8)
+
+i=1
+
+One can define various statistical moments of A(t) by appropriate generalizations of this basic
+definition.
+
+2.2
+
+Markovian and non-Markovian stochastic processes
+
+In general, the dynamical laws of a non-Markovian stochastic process consist of a tower of conditional
+probabilities of arbitrary order:
+p(i, t)
+
+(zeroth order),
+
+p(i, t|j1 , t1 )
+
+(first order),
+
+p(i, t|j1 , t1 ; j2 , t2 )
+
+(second order),
+
+(9)
+
+p(i, t|j1 , t1 ; j2 , t2 ; j3 , t3 ) (third order),
+and so forth. From these conditional probabilities, one can use the basic rules of probability theory
+to construct all joint and standalone probabilities at all choices of times, such as, say, three-time
+joint probabilities
+p(i1 , t1 ; i2 , t2 ; i3 , t3 ) = p(i1 , t1 |i2 , t2 ; i3 , t3 )p(i2 , t2 |i3 , t3 )p(i3 , t3 ).
+
+(10)
+
+Specifying a particular non-Markovian stochastic process uniquely would therefore require providing an infinite amount of information in the form of the tower of arbitrary-order conditional
+probabilities (9). Moreover, all the joint probabilities that are definable from this tower of arbitrary5
+
+order conditional probabilities would then need to be related to each other by an intricate web of
+marginalization operations, such as
+p(i1 , t1 ; i3 , t3 ) =
+
+X
+
+p(i1 , t1 ; i2 , t2 ; i3 , t3 ).
+
+(11)
+
+i2
+
+One traditional approach for avoiding these difficulties is to make the Markov approximation,
+which leads to a Markov process or Markovian stochastic process. According to the Markov approximation, one assumes that any higher-order conditional probability of the form p(i, t|j1 , t1 ; j2 , t2 ; . . . )
+is equal to the first-order conditional probability p(i, t|jk , tk ) for which tk is the closest conditioning
+time to the target time t satisfying tk < t.
+An indivisible stochastic process represents an alternative approach in which one avoids making
+the Markov approximation but instead works with equivalence classes of non-Markovian processes.
+In detail, one considers the entire equivalence class of non-Markovian stochastic processes that may
+differ in their higher-order conditional probabilities but share the same first-order conditional probabilities p(i, t|j, t0 ) defined in (1). As will be shown in the work ahead, these first-order conditional
+probabilities will be enough to give agreement with all the empirical predictions of quantum theory.
+To the extent that quantum theory is empirically adequate, the higher-order conditional probabilities are then unobservable in experiments and will be left unspecified in this paper. In particular,
+probabilities assigned to whole trajectories, as constructed from higher-order conditional probabilities in the sense of (10), are then left unspecified as well. The higher-order conditional probabilities
+of an indivisible stochastic process could, in principle, vary contingently from one set of instantiations or runs of the process to another. Whether there exists some theoretical principle that picks
+out one set of higher-order or whole-trajectory probabilities from all the various possibilities is a
+question that will be left to future work.
+
+3
+
+The Stochastic-Quantum Correspondence
+
+3.1
+
+The dictionary
+
+One of the goals of this paper will be to introduce a new and highly general framework for formulating
+time-dependent transition matrices Γ(t ← t0 ), conceptually akin to the Lagrangian or Hamiltonian
+frameworks for formulating deterministic dynamics for mechanical systems.
+For purposes of notational simplicity, the conditioning time t0 will now be taken to be the “initial
+time” 0. The starting place will then be to ‘solve’ the non-negativity condition Γij (t ← 0) ≥ 0 on
+the individual entries of the transition matrix Γ(t ← 0) by expressing them in the following way:
+Γij (t ← 0) = |Θij (t ← 0)|2 .
+
+(12)
+
+Keep in mind that this equation is an entry-by-entry by statement and does not involve the standard
+6
+
+rule for matrix multiplication.5 Note also that this equation is not a postulate—it is a mathematical
+identity.
+The N × N matrix Θ(t ← 0) introduced here is guaranteed to exist, although it is not unique, so
+one can view it as metaphorically akin to a “potential” for Γ(t ← 0), in analogy with the relationship
+between a potential energy and a Newtonian force.6 Its entries Θij (t ← 0) could be taken to be the
+real square roots of the corresponding quantities Γij (t ← 0), but they could also include complex
+numbers, quaternions, or even the elements of a more general algebra. With the eventual goal of
+reproducing the usual Hilbert-space formalism of quantum theory, this paper will choose Θij (t ← 0)
+to involve only the complex numbers at most.
+Due to the normalization condition on the transition matrix Γ(t ← 0), the matrix Θ(t ← 0) must
+satisfy the summation condition
+N
+X
+|Θij (t ← 0)|2 = 1.
+(13)
+i=1
+
+For now, no further conditions, such as unitarity, will be imposed on Θ(t ← 0), whose significance
+will soon become more clear.
+Let e1 , . . . , eN define the system’s configuration basis, where ei has a 1 in its ith entry and 0s in
+all its other entries. With † as the standard adjoint operation, let
+Pi ≡ ei e†i = diag(0, . . . , 0, 1, 0, . . . , 0),
+↑
+ith entry
+
+(14)
+
+denote a configuration projector, which is an N × N matrix consisting of a single 1 in its ith row
+and ith column, and 0s in all its other entries. Letting tr(· · · ) denote the usual trace, one can then
+recast the identity Γij (t ← 0) = |Θij (t ← 0)|2 relating the entries of Γ(t ← 0) with the entries of
+Θ(t ← 0) as
+Γij (t ← 0) = tr(Θ† (t ← 0)Pi Θ(t ← 0)Pj ).
+(15)
+This equation is a new result and will turn out to serve as the basic dictionary of the stochasticquantum correspondence. This dictionary translates between the formalism of indivisible stochastic
+processes, as symbolized by Γij (t ← 0) on the left-hand side, and an expansive set of mathematical
+tools for constructing stochastic dynamics, as embodied by the right-hand side.7
+
+5
+
+This expression for the transition matrix Γ(t ← 0) can be regarded as a factorization of the form Γ(t) = Θ(t)⊙Θ(t),
+where the overbar denotes complex conjugation and where ⊙ is the Schur-Hadamard product defined for arbitrary
+N × N matrices X and Y as entry-wise multiplication: (X ⊙ Y )ij ≡ Xij Yij (Shur 1911, Horn 1990).
+6
+This nonuniqueness implies a previously unrecognized form of gauge invariance for all quantum systems, in
+which one changes the individual entries Θij (t ← 0) by arbitrary, time-dependent phase factors: Θij (t ← 0) 7→
+exp(θij (t))Θij (t ← 0). These gauge transformations then alter the structure of the resulting Hilbert-space representation ahead, including the dynamics, in such a way that all empirical results remain unchanged. Due to space
+limitations, nothing more will be discussed in this paper about this novel form of gauge invariance, which is distinct
+from an altogether different form of highly general gauge invariance introduced by Brown (1999).
+7
+Similar-looking formulas appear incidentally in the equations (3)–(6) of Auffeves and Gragnier (2017) as an
+intermediate step in proving a lemma that the authors use for conceptually different purposes.
+
+7
+
+3.2
+
+The Hilbert-space representation
+
+The matrix Θ(t ← 0) belongs to the set of operators acting on a Hilbert space, meaning a complete
+inner-product space over the complex numbers. More explicitly, Θ(t ← 0) picks out a Hilbert space
+H∼
+= CN that is isomorphic to the vector space CN of N × 1 column vectors v, w, . . . with complexvalued entries, under the inner product v † w. One therefore arrives at a Hilbert-space formulation
+for constructing highly generic forms of stochastic dynamics.
+P
+The linear marginalization relationship (4), pi (t) = N
+j=1 Γij (t ← 0)pj (0), between the system’s
+standalone probabilities pj (0) at the initial time 0 and the standalone probabilities pi (t) at the
+target time t can now be recast as
+pi (t) = tr(Pi ρ(t)).
+(16)
+Here
+
+
+
+N
+X
+ρ(t) ≡ Θ(t ← 0)
+pj (0)Pj Θ† (t ← 0) = Θ(t)diag(. . . , pj (0), . . . )Θ† (t)
+
+(17)
+
+j=1
+
+is an N ×N time-dependent matrix that is positive semidefinite, ρ(t) ≥ 0, is self-adjoint, ρ† (t) = ρ(t),
+has unit trace, tr(ρ(t)) = 1, and is generically non-diagonal. Crucially, notice how the linearity of
+the marginalization relationship (4) is ultimately responsible for the linearity of the relationship
+between the matrix ρ(t) and its value ρ(0) at the initial time 0.
+P
+Similarly, by substituting pi (t) = tr(Pi ρ(t)) from (16) into the definition ⟨A(t)⟩ ≡ N
+i=1 ai (t)pi (t)
+of the expectation value of a random variable A(t), one obtains
+⟨A(t)⟩ = tr(A(t)ρ(t)).
+
+(18)
+
+Here A(t) is now understood to be the N × N time-dependent, diagonal matrix whose entries are
+the random variable’s individual magnitudes a1 (t), . . . , aN (t):
+A(t) ≡
+
+N
+X
+
+ai (t)Pi = diag(. . . , ai (t), . . . ).
+
+(19)
+
+i=1
+
+In the special case in which the system’s standalone probability distribution at the initial time
+0 is pure, meaning that one of the system’s configurations j is occupied with probability 1, the
+system’s probability vector at the initial time 0 is equal to the jth configuration basis vector ej ,
+which again has a 1 in its jth entry and 0s in all its other entries. One can then define an N × 1
+column vector
+Ψ(t) ≡ Θ(t ← 0)ej ,
+(20)
+P
+2
+which is ultimately just the jth column of Θ(t ← 0). Due to the summation condition N
+i=1 |Θij (t ← 0)| =
+1 from (13), this column vector Ψ(t) automatically has unit norm according to
+q
+Ψ† (t)Ψ(t) = 1.
+8
+
+(21)
+
+Moreover, the ith component Ψi (t) of Ψ(t) is equal to the specific complex-valued matrix entry
+Θij (t ← 0). This component Ψi (t) is a purely law-like quantity, in the sense of being just another
+name for a part of Θ(t ← 0), which is itself just a way of encoding the system’s dynamical law, as
+embodied by the system’s transition matrix Γ(t ← 0).
+It follows from a short calculation that when the purity condition Ψ(0) = ej holds at the initial
+time 0, the self-adjoint matrix ρ(t) defined above is rank-one and has factorization
+ρ(t) = Ψ(t)Ψ† (t).
+
+(22)
+
+The probability formula pi (t) = tr(Pi ρ(t)) from (16) then simplifies to
+pi (t) = |Ψi (t)|2 ,
+
+(23)
+
+and the formula ⟨A(t)⟩ = tr(A(t)ρ(t)) from (18) for the expectation value of a random variable A(t)
+becomes
+⟨A(t)⟩ = Ψ† (t)A(t)Ψ(t).
+(24)
+Looking at all these results, one notices a striking resemblance to mathematical objects and
+formulas that are familiar from textbook quantum theory.8 Specifically, one sees that Θ(t ← 0)
+plays the role of a time-evolution operator, ρ(t) is a density matrix, Ψ(t) is a state vector or wave
+function, and A(t) represents an observable.9 The probability formulas pi (t) = tr(Pi ρ(t)) and
+pi (t) = |Ψi (t)|2 coincide with the Born rule, and ⟨A(t)⟩ = tr(A(t)ρ(t)) and ⟨A(t)⟩ = Ψ† (t)A(t)Ψ(t)
+have the same form as the standard expressions for quantum expectation values.
+Despite the similarity to expressions found in quantum theory, as well as the appearance of nondiagonal matrices, it is important to keep in mind that the system under investigation here is always
+fundamentally in a specific configuration i = 1, . . . , N in its configuration space C at any given time
+and that the system’s dynamics is completely captured by the transition matrix Γ(t ← 0), whose
+entries are conditional probabilities p(i, t|j, 0). The mathematical objects Θ(t ← 0), ρ(t), Ψ(t), and
+A(t), despite being extremely useful, do not naturally have direct physical meanings, in part because
+they are not uniquely defined by C or by Γ(t ← 0).
+
+3.3
+
+Kraus decompositions
+
+In the most general case, a time-evolution operator Θ(t ← 0) may not satisfy any nontrivial conP
+2
+straints apart from the summation condition N
+i=1 |Θij (t ← 0)| = 1 from (13). It will turn out to
+be helpful to find alternative ways of representing the N × N matrix Θ(t ← 0) in terms of more
+tightly constrained mathematical objects.
+For β = 1, . . . , N , and with Pβ the corresponding configuration projector defined in (14), let
+8
+
+For pedagogical treatments of quantum theory, see the textbooks by Griffiths and Schroeter (2018); Townsend
+(2012); Shankar (1994); Sakurai and Napolitano (2010); and Schumacher and Westmoreland (2010).
+9
+Note that for the purposes of this paper, the terms ‘operator’ and ‘matrix’ will be used interchangeably, as will
+the terms ‘state vector’ and ‘wave function.’
+
+9
+
+Kβ (t ← 0) ≡ Θ(t ← 0)Pβ be the N × N matrix defined to share its βth column with Θ(t ← 0), but
+with 0s in all its other entries:
+
+Θ (t ← 0) for β = j,
+ij
+Kβ,ij (t ← 0) ≡ (Θ(t ← 0)Pβ )ij ≡ δβj Θij (t ← 0) =
+(25)
+0
+for β ̸= j,
+where δβj is the usual Kronecker delta. The summation condition on Θ(t ← 0) then becomes the
+statement that the matrices K1 (t ← 0), . . . , KN (t ← 0) satisfy the Kraus identity:
+N
+X
+
+Kβ† (t ← 0)Kβ (t ← 0) = 1.
+
+(26)
+
+β=1
+
+These matrices are therefore called Kraus operators (Kraus 1971). One can then write the basic
+relationship Γij (t ← 0) = |Θij (t ← 0)|2 from (12) in an alternative form called a Kraus decomposition:
+N
+X
+Γij (t ← 0) =
+|Kβ,ij (t ← 0)|2 .
+(27)
+β=1
+
+Kraus decompositions play a key role in quantum information theory. They provide (non-unique)
+generalizations of unitary time evolution known as quantum channels, or completely positive tracepreserving (CPTP) maps, that are needed for some kinds of open quantum systems.
+
+3.4
+
+Unistochastic processes
+
+The existence of a Kraus decomposition for the time-evolution operator Θ(t ← 0) is a crucial new
+result, and it has an important corollary. Specifically, if Θ(t ← 0) is not already a unitary matrix,
+then one can turn it into a unitary matrix by enlarging or dilating the original N -element configuration space C to one containing at most N 3 configurations. One can then formally regard the
+original indivisible stochastic process as a subsystem of this dilated stochastic process.
+In more detail, one starts by combining the given system’s N -element configuration space C with
+an ancillary configuration space C ′ of some size N ′ ≤ N 2 to yield a dilated configuration space given
+by the Cartesian product C˜ = C ×C ′ , which then has size Ñ ≤ N 3 . By definition, the elements of this
+dilated configuration space C˜ take the form of ordered pairs (i, i′ ), where i ∈ C labels the original
+system’s configurations and i′ ∈ C ′ labels the configurations of the ancillary system, or ancilla,
+which need not be regarded as physical. The Stinespring dilation theorem (Stinespring 1955, Keyl
+2002) then implies the existence of an Ñ × Ñ unitary time-evolution operator Θ̃(t ← 0) = Ũ (t ← 0)
+whose corresponding Ñ × Ñ transition matrix Γ̃(t ← 0) yields the original N × N transition matrix
+Γ(t ← 0) by marginalization over the ancilla’s configuration i′ at time t, for at least some choices of
+P ′
+the ancilla’s configuration j ′ at the initial time 0: Γij (t ← 0) = N
+i′ =1 Γ̃(i,i′ )(j,j ′ ) (t ← 0). This fact
+establishes the inevitability of unitary time evolution in quantum theory.
+Again, the ancilla here need not be treated as a physical subsystem in its own right. It is
+important to keep in mind that any empirical patterns in the observed behavior of the dilated
+10
+
+system that become manifest after formally including the ancilla were already present, if implicitly,
+before the formal dilation step.
+Without any real loss of generality, the preceding arguments imply that one can focus on the
+case in which the time-evolution operator is unitary,
+Θ(t ← 0) = U (t ← 0),
+
+(28)
+
+U † (t ← 0) = U −1 (t ← 0).
+
+(29)
+
+meaning that
+
+The basic relationship (12) between the system’s transition matrix Γ(t ← 0) and the time-evolution
+operator Θ(t ← 0) then becomes
+Γij (t ← 0) = |Uij (t ← 0)|2 .
+
+(30)
+
+Equivalently, in dictionary form (15), one has
+Γij (t ← 0) = tr(U † (t ← 0)Pi U (t ← 0)Pj ).
+
+(31)
+
+The system’s transition matrix Γ(t ← 0) is then said to be a unistochastic matrix. That is, a
+unistochastic matrix is a square matrix whose individual entries are the modulus-squares of the
+corresponding entries of a unitary matrix.
+Unistochastic matrices were first introduced in 1954 by Horn (1954) , who originally called them
+‘ortho-stochastic matrices.’ The modern term ‘unistochastic matrix’ was introduced by Thompson
+in 1989 (Thompson 1989; Nylen, Tam, Uhlig 1993). The term orthostochastic matrix now refers
+to a square matrix whose entries are the modulus-squares of the corresponding entries of a real
+orthogonal matrix.
+Every orthostochastic matrix is unistochastic. Importantly, however, the reverse is not generally
+true, meaning that the complex numbers generically play a necessary role in formulating a unistochastic transition matrix Γ(t ← 0) in terms of a unitary time-evolution operator U (t ← 0). Even
+when the complex numbers are not strictly necessary for writing down a unitary time-evolution
+operator U (t ← 0), such as if the time-evolution operator can be taken to be real and orthogonal,
+it is still very convenient to employ the complex numbers for a given Hilbert-space representation,
+so that one can take advantage of the many useful constructs that show up in standard treatments
+of quantum theory, like spectral decompositions and self-adjoint symmetry generators.10
+It follows immediately from the dictionary formula (31) relating Γ(t ← 0) and U (t ← 0) that
+every unistochastic transition matrix is doubly stochastic, or bistochastic, which means that summing
+10
+Intriguingly, time-reversal operators include a complex-conjugation operator K that anticommutes with i, meaning that Ki = −iK, so the three mathematical objects i, K, and iK satisfy −i2 = K 2 = (iK)2 = iK(iK) = 1.
+They therefore generate a Clifford algebra isomorphic to the pseudo-quaternions (Stueckelberg 1960). In a sense,
+then, the Hilbert spaces of quantum systems are actually defined not over the complex numbers alone, but over the
+pseudo-quaternions, although K is not usually used in the definition of observables.
+
+11
+
+over any of its rows or any of its columns always yields 1:
+N
+X
+
+Γij (t ← 0) =
+
+i=1
+
+N
+X
+
+Γij (t ← 0) = 1.
+
+(32)
+
+j=1
+
+An indivisible stochastic process whose transition matrix Γ(t) is a unistochastic matrix will be
+called a unistochastic process.
+To provide a simple example, note that every permutation matrix Σ is, in particular, a unitary
+matrix. Moreover, because the entries Σij of a permutation matrix Σ are all 1s and 0s, they are
+individually invariant when one computes their modulus-squares, so every permutation matrix is
+also a unistochastic matrix. It follows that a discrete, deterministic system whose dynamics is
+defined by a permutation matrix Σ is a special case of a unistochastic process.11
+Importantly, one can go in the other direction by expressing any unitary time-evolution operator
+U (t ← 0) in terms of a time-dependent transition matrix Γ(t ← 0) on an underlying configuration
+space C, as noted, for example, in a paper by Korzekwa and Lostaglio (2021). The analysis ahead
+will explain how to extend this observation into a new and comprehensive correspondence between
+indivisible stochastic processes and quantum systems, going beyond more elementary approaches
+that merely embed stochastic processes into a proper subclass of quantum systems.12
+Assuming a unistochastic process based on a unitary time-evolution operator U (t ← 0) that
+is a differentiable function of the time t, one can define a corresponding self-adjoint generator
+H(t) = H † (t), called the system’s Hamiltonian, according to
+H(t) ≡ iℏ
+
+∂U (t ← 0) †
+U (t ← 0).
+∂t
+
+(33)
+
+Here, the factor of i ensures that the N × N matrix H(t) is self-adjoint, and, for present purposes,
+the reduced Planck constant ℏ is a fixed quantity introduced for purposes of measurement units.
+Ultimately, the specific numerical value of ℏ in any given set of units must be determined empirically
+by comparison with experiments.
+In terms of the Hamiltonian, the system’s density matrix ρ(t) then evolves in time according to
+the von Neumann equation,
+∂ρ(t)
+= [H(t), ρ(t)],
+(34)
+iℏ
+∂t
+its state vector Ψ(t) (if it exists) evolves according to the Schrödinger equation,
+iℏ
+
+∂Ψ(t)
+= H(t)Ψ(t),
+∂t
+
+11
+
+(35)
+
+Moreover, if δt denotes each discrete time step, n denotes the integer number of time steps, and t denotes a
+smooth time parameter, then because real-valued powers of a permutation matrix Σ are guaranteed to be unitary,
+the formula Γij (n δt + t ← n δt) ≡ |(Σt/δt )ij |2 defines a unistochastic matrix that analytically interpolates the original
+discrete, deterministic process to a smooth, unistochastic process.
+12
+For instance, the classical-to-classical channels defined in the treatment by Wilde (2017) consist of turning
+stochastic matrices into a proper subclass of quantum channels that map diagonal density matrices into diagonal
+density matrices.
+
+12
+
+and its expectation values ⟨A(t)⟩ evolve according to the Ehrenfest equation,
+d⟨A(t)⟩
+i
+= tr([H(t), A(t)]ρ(t)) +
+dt
+ℏ
+
+
+
+
+∂A(t)
+.
+∂t
+
+(36)
+
+Note that the brackets [X, Y ] that naturally show up in these equations are genuine commutators
+XY −Y X, not Poisson brackets, and involve products of non-diagonal matrices that do not generally
+commute with each other under matrix multiplication.
+The emergence of these famous equations from a physical model based on a stochastically evolving trajectory in a configuration space C is a surprising new result.
+
+3.5
+
+Interference
+
+The appearance of the Schrödinger equation in the previous section is an important signal that the
+dictionary (15) is more than just a tool for using Hilbert-space methods to craft highly general forms
+of stochastic dynamics. It also suggests that indivisible stochastic processes have the resources to
+replicate the features of quantum theory more broadly.
+As another hint pointing in this direction, one starts by noting again that an arbitrary timedependent transition matrix Γ(t ← 0) is generically indivisible, in the sense that it does not satisfy
+the divisibility condition discussed in Section 2 at arbitrary times. To see what goes wrong with
+divisibility, suppose that at some time t′ , the transition matrix Γ(t′ ← 0) has a matrix inverse
+Γ−1 (t′ ← 0), and define a new N × N matrix Γ̃(t ← t′ ) according to
+
+
+Γ̃ t ← t′ ≡ Γ(t ← 0)Γ−1 t′ ← 0 .
+
+(37)
+
+As an immediate consequence, one then has
+
+
+Γ(t ← 0) = Γ̃ t ← t′ Γ t′ ← 0 ,
+
+(38)
+
+which resembles the divisibility condition (6). However, it follows from an elementary theorem of
+linear algebra that the inverse of a stochastic matrix can only be stochastic if both matrices are
+permutation matrices and, therefore, do not involve nontrivial probabilities. Hence, the matrix
+Γ̃(t ← t′ ) defined above is not generically stochastic, so one does not obtain a genuine form of
+divisibility.
+There is an alternative—and far-reaching—way to understand the generic indivisibility of a
+time-dependent transition matrix Γ(t ← 0). To this end, suppose that Γ(t ← 0) is unistochastic,
+with unitary time-evolution operator U (t ← 0). Then, for any two times t and t′ , one can define a
+relative time-evolution operator
+
+
+U t ← t′ ≡ U (t ← 0)U † t′ ← 0 ,
+13
+
+(39)
+
+which is guaranteed to be unitary and which yields the composition law
+
+
+U (t ← 0) = U t ← t′ U t′ ← 0 .
+
+(40)
+
+Note that this composition law does not extend to the transition matrix Γ(t ← 0) due to cross
+terms.
+With
+
+
+Γkj t′ ← 0 ≡ |Ukj t′ ← 0 |2
+
+(41)
+
+
+
+Γik t ← t′ ≡ |Uik t ← t′ |2 ,
+
+(42)
+
+defined as usual, and defining
+
+which is manifestly unistochastic, one sees that the discrepancy between the true transition matrix
+Γ(t ← 0) and its would-be division Γ(t ← t′ )Γ(t′ ← 0) is given by
+X
+
+
+
+
+
+Γij (t ← 0) − Γ t ← t′ Γ t′ ← 0 ij =
+Uik (t ← t′ )Ψk (t′ )Uil t ← t′ Ψl t′ ,
+
+(43)
+
+k̸=l
+
+where Ψ(t′ ) ≡ U (t′ ← 0)ej is the system’s state vector at the time t′ , in keeping with the general
+definition of state vectors discussed in Subsection 3.2, and where the overbar notation denotes
+complex conjugation.
+Remarkably, the right-hand side of (43) gives the general mathematical formula for quantum
+interference, despite the absence of manifestly quantum-theoretic assumptions. One sees from this
+analysis that interference is a direct consequence of the stochastic dynamics not generally being
+divisible. More precisely, interference is nothing more than a generic discrepancy between the
+actual indivisible stochastic dynamics and a heuristic-approximate divisible stochastic dynamics.
+Interference encodes the fact that the underlying stochastic dynamics is indivisible, despite the way
+that unitary time-evolution operators look superficially divisible.
+In particular, quantum-mechanical interference does not imply that matter has a physically
+wavelike nature, contrary to frequent claims in textbook treatments (Feynman et al. 1965). Indeed,
+from the perspective of the present discussion, the notion that quantum-mechanical interference
+ever necessitated assigning matter a physically wavelike quality was merely an unfortunate accident
+of history, arising from the fact that many early empirical examples of interference in quantum
+systems happened to resemble the behavior of interfering waves propagating in three-dimensional
+physical space.
+These historical examples were clearly special cases. Multiparticle systems have Schrödinger
+waves that propagate through high-dimensional configuration spaces, as Schrödinger himself noted
+in his early work on wave mechanics (Schrödinger 1926). For more abstract systems, like qubits,
+there fail to exist continuous configuration spaces for Schrödinger waves altogether.
+This new way of thinking about quantum-mechanical interference has implications for the interpretation of the famous double-slit experiment. Recall that in the double-slit experiment, an
+emitter sends one particle at a time toward a wall with two slits in it, and a detection screen on
+14
+
+the other side of the wall records the particle’s eventual landing site. In the usual ‘classical’ description of the experiment, one asks first which slit the particle enters, and then, conditioning on
+the answer, one then restarts the dynamics with that slit as the new initial condition. Over many
+repetitions of the experiment, the detection screen records a statistical blend from the landing sites
+of particles passing through the upper slit and particles passing through the lower slit. In the case
+of quantum-mechanical particles like electrons, however, one instead finds that the landing sites
+form a ‘wavelike’ interference pattern, and the conclusion is supposedly that each particle is really
+a Schrödinger wave of some kind or that the particle fails to go through one slit or the other.13
+According to the approach laid out in this paper, the particle always fundamentally has a
+single location and is never in both holes simultaneously. The final interference pattern on the
+detection screen is not due to any purported physical reality of Schrödinger waves, but due to the
+generic indivisibility of time evolution for quantum systems. One cannot divide up the particle’s
+evolution into, firstly, its transit from the emitter to the slits, and then, secondly, conditioned on
+which slit the particle enters, the particle’s transit from the slits to the detection screen. The
+interference that shows up in the double-slit experiment may be surprising, but that is only because
+indivisible stochastic dynamics can be highly unintuitive. In the historical absence of a sufficiently
+comprehensive framework for describing indivisible stochastic dynamics, it was difficult to recognize
+just how unintuitive such dynamics could be or what sorts of empirical appearances it could produce.
+In response to this last point, one might suggest that Schrödinger waves nonetheless offer a
+superior means of explaining why the double-slit experiment yields the results that it does. Unfortunately, such hopes are dashed as soon as one considers sending in two particles on each run of
+the experiment. A two-particle system’s Schrödinger wave evolves in a six-dimensional configuration space, which is arguably not more physically transparent than indivisible stochastic dynamics.
+Indeed, where are the slits supposed to be located in this six-dimensional configuration space?
+Of course, if one regards the quantum-mechanical particles that make up matter as arising more
+fundamentally from underlying quantum fields, then the wavelike properties of those quantum fields
+ensure that particles of matter have wavelike properties as well and therefore exhibit a wave-particle
+duality. That said, there is nothing about the analysis of the double-slit experiment alone that calls
+for positing quantum fields. The necessity of quantum field theory comes from other theoretical
+and empirical considerations.14 One should also keep in mind that quantum fields are conceptually
+distinct from Schrödinger waves.
+
+3.6
+
+Implications of interference
+
+The fact that interference shows up in a sufficiently generic stochastic model means that relative
+phase factors in state vectors have clear empirical signatures, even in the absence of the usual axioms
+13
+The exposition by Feynman, Leighton, and Sands (1965) ends up at precisely such a conclusion: “It is not true
+that the electrons go either through hole 1 or hole 2.” [Emphasis in the original.] This conclusion, however, does
+not logically follow from the empirical appearance of interference effects, but also implicitly depends on the hidden
+assumption that the behavior of an electron in a double-slit experiment can be described by divisible dynamics.
+14
+For a modern motivation, see the textbook by Weinberg (1996).
+
+15
+
+of textbook quantum theory. These empirical manifestations of relative phases are strong evidence
+that it should be possible to carry out measurements on a much wider set of observables than
+those that are represented by diagonal matrices in an indivisible stochastic process’s configuration
+basis. Indeed, Subsection 4.2 will show that non-diagonal, self-adjoint matrices will turn out to be
+candidate observables as well.
+Thinking more broadly, this overall analysis means that if one is given an indivisible stochastic
+process, then there will generically be a quantitative discrepancy between the system’s actual behavior—as predicted theoretically or measured empirically—and predictions made for the system
+based on a heuristic-approximate divisible or Markovian approximation to the system’s stochastic
+dynamics. Again, this discrepancy is precisely interference.
+One way to understand this discrepancy is to note that under a divisibility approximation, one
+can assign definite probabilities to each of the system’s possible trajectories by iteratively applying
+transition matrices, according to the composition law Γ(t ← 0) = Γ(t ← t′ )Γ(t′ ← 0) from (6).
+Iteratively applying transition matrices is not generically possible for indivisible stochastic processes,
+which do not assign unique probabilities to whole trajectories, as explained in Subsection 2.2.
+In the Hilbert-space formulation of an indivisible stochastic process, one can nonetheless assign
+complex-valued quantities called amplitudes to the system’s possible trajectories, using the fact that
+unitary time-evolution operators can be composed iteratively, U (t ← 0) = U (t ← t′ )U (t′ ← 0), as
+in (40). These amplitudes form the conceptual basis for the path-integral formulation of quantum
+theory (Dirac 1933, Feynman 1942, Feynman 1948). From the standpoint of the stochastic-quantum
+correspondence, which gives an alternative formulation of quantum theory, the fact that these
+amplitudes ‘interfere’ with each other does not mean that they all physically occur in some sort of
+literal superposition or that the system simultaneously takes all such paths in reality, but is merely
+an artifact of the indivisible dynamics of the underlying indivisible stochastic process.
+Collectively, the foregoing observations imply that interference is not unique to quantum systems
+but should arise in a much broader set of physical circumstances. Indeed, given any probabilistically
+evolving system with indivisible or non-Markovian dynamics, one should now be able to interpret
+any discrepancies between the behavior of such a system and the behavior of a heuristic-approximate
+divisible or Markovian approximation as manifestations of interference. As a concrete prediction,
+one could therefore imagine experimentally measuring interference effects for essentially any system
+that can be modeled using indivisible or non-Markovian stochastic dynamics.
+
+3.7
+
+Division events and the Markov approximation
+
+Why do discrete-time Markov chains provide such a good approximation to so many stochastic
+processes in the real world? One intuitively reasonable explanation is that when a system is not
+isolated from a noisy and intrusive environment, delicate correlations from one time to another
+‘wash out’ over short time scales as those correlations leak out into the environment.
+Deriving this intuitive picture from first principles in a more precise way might appear to be a
+difficult task. Indeed, such a derivation would seem to require finding a more general framework for
+16
+
+describing a non-Markovian process and then showing that such a process becomes approximately
+Markovian in the appropriate physical circumstances. Fortunately, this paper provides just such a
+framework.
+To set things up, one starts by introducing a composite system SE consisting of a subject system
+S together with an environment E. The configurations of the subject system’s configuration space
+CS will be labeled by i = 1, . . . , N , and the configurations of the environment’s configuration space
+CE will be labeled by e = 1, . . . , M , where M ≥ N . The configuration space of the composite system
+is then the Cartesian product15 CSE = CS ×CE , meaning that each element of CSE is a simple ordered
+pair of the form (i, e). One then singles out N configurations of the environment by labeling them
+as e(1), . . . , e(N ).
+For the dynamics, suppose for simplicity that the composite system evolves according to an
+overall unistochastic transition matrix with individual entries
+SE
+2
+ΓSE
+ie,i0 e0 (t ← 0) = |Uie,i0 e0 (t ← 0)| .
+
+(44)
+
+Furthermore, suppose that the subject system and the environment interact up to a time t′ > 0 in
+such a way that they end up with joint probabilities of the form
+
+
+′
+S ′
+pSE
+i′ e′ t = pi′ t δe′ e(i′ ) .
+
+(45)
+
+(Note the appearance of a Kronecker delta here.) This formula describes an idealized statistical correlation between the configuration i′ of the subject system at t′ and the corresponding configuration
+e(i′ ) of the environment.
+If there is to be any possibility of the two subsystems evolving independently for times t > t′
+after the interaction has concluded, then it should be possible to factorize the composite system’s
+relative time-evolution operator U SE (t ← t′ ) between the two subsystems for t > t′ as the following
+tensor product:16
+
+ E
+
+′
+′
+SE
+= UiiS′ t ← t′ Uee
+for t > t′ .
+(46)
+Uie,i
+′ t ← t
+′ e′ t ← t
+′
+In light of the Born rule, as derived in Subsection 3.2, the joint probabilities pSE
+i′ e′ (t ) correspond
+to a wave function17
+
+
+′
+S ′
+ΨSE
+(47)
+i′ e′ t = Ψi′ t δe′ e(i′ ) .
+
+The composite system’s wave function at later times t > t′ after the interaction is therefore given
+in terms of the relative time-evolution operator U SE (t ← t′ ) according to
+15
+
+The right-hand side of this equation is indeed a Cartesian product, not a tensor product, because this equation is a
+statement about the composite system’s configuration space, not about its dynamics or Hilbert-space representation.
+16
+Note the natural appearance of a tensor product here, U SE (t ← t′ ) = U S (t ← t′ ) ⊗ U E (t ← t′ ), because this
+statement refers to the composite system’s dynamics in the system’s Hilbert-space representation.
+17
+If necessary, one can easily write down idealized examples of unitary time-evolution
+Poperators Efor the composite
+S
+system that produce this wave function. For instance, one could use U SE (t′ ← 0) ≡ i′ PiS′ ⊗ Re(i
+′ ) , where Pi′ is
+′
+E
+the i th configuration projector for the subject system and where Re(i′ ) is a unitary transformation that takes the
+environment’s initial configuration to the configuration e(i′ ).
+
+17
+
+ΨSE
+ie (t) =
+
+X
+
+ SE ′  X S
+
+ E
+
+SE
+′
+′
+Uie,i
+=
+Uii′ t ← t′ ΨSi′ t′ Uee(i
+′ e′ t ← t Ψi′ e′ t
+′) t ← t .
+
+i′ ,e′
+
+(48)
+
+i′
+
+From the Born rule (23), one sees that the joint probabilities for t > t′ are given by
+SE
+2
+pSE
+ie (t) = |Ψie (t)| .
+
+(49)
+
+Carrying out an ordinary marginalization over the configuration e of the environment and invoking
+the unitarity of the environment’s relative time-evolution operator U E (t ← t′ ), one obtains the
+standalone probabilities pSi (t) for the subject system alone for t > t′ :
+pSi (t) =
+
+X
+e
+
+=
+
+X
+
+pSE
+ie (t) =
+
+X
+i′1 ,i′2
+
+
+
+X E
+E
+′
+UiiS′ (t ← t′ )ΨSi′ (t′ )UiiS′ t ← t′ ΨSi′ t′
+Uee(i′ ) (t ← t′ )Uee(i
+′) t ← t
+1
+
+2
+
+1
+
+2
+
+e
+
+1
+
+2
+
+
+
+|UiiS′ t ← t′ |2 |ΨSi′ t′ |2 ,
+
+i′
+
+(50)
+where, again, the overbar notation denotes complex conjugation.
+Taking the limit t → t′ and referring back to the Born rule again, one sees that the subject
+system’s standalone probabilities at the time t′ are
+
+
+pSi′ t′ = |ΨSi′ t′ |2 .
+
+(51)
+
+One also sees from the last line of the calculation above that, as in Subsection 3.5, one can identify
+
+
+ΓSii′ t ← t′ ≡ |UiiS′ t ← t′ |2 .
+
+(52)
+
+Hence, one ends up with a genuinely linear relationship that precisely mirrors the linear marginalization formula (4) introduced in Section 2, with t′ now effectively serving as a new ‘initial time’:
+pSi (t) =
+
+X
+
+
+
+ΓSii′ t ← t′ pSi′ t′ .
+
+(53)
+
+i′
+
+Applying the original linear marginalization formula (4) from the actual initial time 0 to the
+time t′ , one also has the equation
+ X S ′
+
+pSi′ t′ =
+Γi′ j t ← 0 pSj (0).
+
+(54)
+
+j
+
+Combining these results immediately yields
+pSi (t) =
+
+X
+
+ΓSij (t ← 0)pSj (0),
+
+j
+
+18
+
+(55)
+
+where ΓS (t ← 0) is a transition matrix that is manifestly divisible at t′ :
+
+
+ΓS (t ← 0) ≡ ΓS t ← t′ ΓS t′ ← 0 .
+
+(56)
+
+Thus, the interaction between the subject system S and the environment E up to the time t′ has
+led to a transition matrix ΓS (t ← 0) for the subject system that is divisible at t′ , which has become
+a valid conditioning time.
+It is therefore natural to refer to the new conditioning time t′ as a division event. An important
+corollary is that the initial time 0 is not a unique time but is instead only one of many division events
+inevitably experienced by a system in sufficiently strong contact with a repeatedly eavesdropping
+environment, in the sense that the interactions with the environment lead to correlations that look
+′
+18 Division events will play a crucial
+approximately like those in the formula (45) for pSE
+i′ e′ (t ) above.
+role going forward.
+Suppose that these kinds of division events can be approximated as occurring regularly over a
+characteristic time scale δt. Suppose, moreover, that the unistochastic dynamics is homogeneous
+in time, in the sense that U S (t + δt ← t) = U S (δt ← 0) for all times t. Then the subject system’s
+transition matrix after any integer number n ≥ 1 of time steps δt is given by
+ΓS (n δt ← 0) = (ΓS )n ,
+
+(57)
+
+ΓSij ≡ |UijS (δt ← 0)|2 .
+
+(58)
+
+where
+
+The stochastic dynamics therefore takes the form of a discrete-time Markov chain. This analysis
+provides a theoretical explanation for the ubiquity of Markovian stochastic dynamics in so many
+real-world cases, and represents another new result.
+In a sense, division events represent a kind of spontaneous breaking of time-translation symmetry
+due to interactions between a given system and its environment. Like other forms of spontaneous
+symmetry breaking, division events therefore transcend the line between what are fixed aspects of
+the laws and what are contingencies.19
+
+3.8
+
+Decoherence
+
+Had the environment not interacted with the subject system, then the subject system’s density
+matrix ρS (t′ ) at the time t′ would have generically been non-diagonal, in accordance with the
+18
+
+Although generically always approximate, division events will become nearly exact when the environment is
+sufficiently macroscopic, for precisely the same reasons that decoherence becomes nearly exact in such cases. Any
+resulting discrepancies in the effective stochastic laws will therefore be minuscule in real-world cases. These tiny
+discrepancies in the effective laws for subsystems are inevitable in all no-collapse formulations or interpretations of
+quantum theory.
+19
+The author would like to thank an anonymous reviewer for requesting clarification on this point.
+
+19
+
+general definition (17) provided in Subsection 3.2:
+
+
+X
+
+
+
+ρS t′ = U S t′ ← 0 
+pj (0)Pj U S† t′ ← 0 .
+
+(59)
+
+j
+
+By contrast, suppose that the environment indeed interacts with the subject system to produce
+a division event at t′ , as defined in the previous subsection. In that case, the standalone probability pSi (t) for the subject system to occupy its ith configuration at t > t′ is given by the linear
+marginalization relationship (53), which can be written instead as
+pSi (t) = tr(Pi ρS (t)),
+
+(60)
+
+
+
+
+ρS (t) ≡ U S t ← t′ ρS t′ U S† t ← t′ ,
+
+(61)
+
+ X S ′ S
+
+ρS t′ ≡
+pi′ t Pi′ = diag(. . . , pSi′ t′ , . . . ),
+
+(62)
+
+where
+
+and where, in turn,
+i′
+
+which is diagonal.
+On comparing the two expressions above for the subject system’s density matrix ρ(t′ ) at t′ , one
+sees that the interaction with the environment has effectively eliminated the off-diagonal entries,
+or coherences, in the subject system’s density matrix. This phenomenon is called decoherence, and
+the foregoing analysis makes clear that decoherence is nothing more than the mundane leakage of
+correlations into the environment when viewed through the lens of the Hilbert-space formulation.
+This analysis also sheds new light on the meaning of coherences in density matrices, as well as on
+superpositions in state vectors, where superpositions are related to coherences in the case of a rankone density matrix through the formula ρi1 i2 (t) = Ψi1 (t)Ψi2 (t), in accordance with the relationship
+(22) between state vectors and density matrices discussed in Subsection 3.2. From the standpoint
+of this analysis, superpositions and coherences are merely indications that one is catching a given
+system when it is in the midst of an indivisible stochastic process, between division events, rather
+than implying that the system is literally in ‘multiple states at once.’ In other words, coherences
+and superpositions are mathematical artifacts of the fundamental indivisibility of the underlying
+stochastic process, when represented using a superficially divisible unitary time-evolution operator.
+These results may also help explain why the precise connection between quantum theory and
+stochastic processes has historically remained unclear for so long. If one assumes a Markov approximation, as is often the case in the research literature on stochastic processes, then coherences and
+superposition do not show up, meaning that density matrices remain diagonal, state vectors remain
+trivial, and nontrivial unistochastic dynamics cannot arise.
+20
+
+3.9
+
+Entanglement
+
+Consider next a composite system AB consisting of a pair of subsystems A and B. Suppose that
+the two subsystems do not interact from the initial time 0 up to some later time t′ > 0, but then
+begin interacting at t′ .
+For times t between 0 and t′ , the absence of interactions means that the composite system’s
+transition matrix ΓAB (t ← 0) factorizes into the tensor product of a transition matrix ΓA (t ← 0)
+for A and a separate transition matrix ΓB (t ← 0) for B:
+ΓAB (t ← 0) = ΓA (t ← 0) ⊗ ΓB (t ← 0) for 0 ≤ t < t′ .
+
+(63)
+
+Starting at the time t′ , however, the composite system’s transition matrix ΓAB (t ← 0), which encodes cumulative statistical information and therefore correlations, will fail to tensor-factorize between the two subsystems, in the sense that
+ΓAB (t ← 0) ̸= ΓA (t ← 0) ⊗ ΓB (t ← 0) for t > t′
+
+(64)
+
+for any possible transition matrices ΓA (t ← 0) and ΓB (t ← 0) that properly capture the respective
+dynamics of the two subsystems. (It is worth noting that this loss of tensor-factorization gives a
+highly general, model-independent way to define an interaction.) Even if the two subsystems have
+a notion of localizability in space and are eventually placed at a large separation distance at some
+time t > t′ , the composite system’s transition matrix will still fail to tensor-factorize between the
+two subsystems, thereby leading to the appearance of what looks like nonlocal stochastic dynamics
+across that separation distance.
+However, if the composite system exhibits a division event at some later time t′′ > t′ , perhaps
+due to interactions between one of the subsystems and the larger environment, as spelled out in
+Subsection 3.7, then the composite system’s transition matrix ΓAB (t ← 0) will divide at t′′ :
+
+
+ΓAB (t ← 0) = ΓAB t ← t′′ ΓAB t′′ ← 0 for t > t′′ > t′ .
+
+(65)
+
+If the two subsystems A and B do not interact with each other after t′ , then the relative transition
+matrix ΓAB (t ← t′′ ) appearing here will tensor-factorize between them,
+
+
+
+ΓAB t ← t′′ = ΓA t ← t′′ ⊗ ΓB t ← t′′ ,
+
+(66)
+
+so the two subsystems will cease exhibiting what had looked like nonlocal stochastic dynamics.
+This analysis precisely captures the quantum-theoretic notion of entanglement, without any
+invocation of a Hilbert-space picture. Systems that interact with each other start to exhibit what
+superficially appears to be a nonlocal kind of stochastic dynamics, even if the systems are moved
+far apart in physical space, and decoherence by the environment effectively causes a breakdown in
+that apparent dynamical nonlocality.
+Due to the stochastic and non-Markovian nature of the laws in this new formulation of quantum
+21
+
+theory, the precise nature of this apparent dynamical nonlocality is an extremely subtle matter.
+Relevant questions concerning locality and causation will be treated in detail in future work.
+
+4
+
+Measurements
+
+4.1
+
+Emergeables
+
+The preceding sections have shown that an indivisible stochastic process—that is, a physical model
+with kinematics based on a configuration space and dynamics based on a suitably non-Markovian
+stochastic law—is capable of accounting for signature features of quantum theory like superposition,
+interference, decoherence, and entanglement. In addition, the Hilbert-space side of the dictionary
+(15) contains many expressions and equations that are identical to those found in quantum theory.
+However, an actual quantum system also includes observables beyond the random variables
+introduced in Section 2—that is, beyond the narrow class of observables that are represented by
+diagonal matrices. Indeed, the existence of noncommuting observables represented by self-adjoint
+matrices that are non-diagonal is another hallmark feature of quantum theory.
+Remarkably, an indivisible stochastic process will generically contain such observables as well.
+Specifically, the next subsection will establish that non-diagonal, self-adjoint matrices represent candidate observables that naturally satisfy the usual probabilistic rules of quantum theory, including
+the Born rule, all without the need to introduce any new fundamental axioms. In so doing, the
+analysis ahead will demonstrate that the dictionary (15) is not merely a tool for studying a broad
+class of stochastic processes, but defines a comprehensive stochastic-quantum correspondence.
+These non-diagonal observables therefore resemble random variables in some ways but represent
+emergent patterns in the overall stochastic dynamics for measurement processes and do not have a
+transparent interpretation at the level of the underlying configuration space C. These observables
+will therefore be called emergeables. This terminology is intended for contrast with the system’s
+genuine random variables, which could be called beables—that is, ‘be-ables’—to invoke a term coined
+by Bell (1973) to refer to observables that express how a system can physically be, ontologically
+speaking.
+There is a sense in which emergeables are not an entirely new idea, but are similar to emergent
+physical properties like temperatures or pressures that likewise do not have a clear meaning at the
+level of a system’s fine-grained states. A somewhat more closely related notion appears in Niels
+Bohr’s famous reply (Bohr 1935, Bell 1971) to the Einstein-Podolsky-Rosen paradox (Einstein,
+Podolsky, Rosen 1935), in which Bohr describes emergent observables that show up in measurement
+interactions. These sorts of emergent observables also play a key role in the de Broglie-Bohm
+formulation, or Bohmian mechanics (Bell 1982, Daumer et al. 1996), in which they account for
+observables other than particle positions.
+22
+
+4.2
+
+The measurement process
+
+With all the requisite conceptual background now in place, one can proceed to model the measurement of a generic observable as a physical process. To start, consider a composite system SDE
+consisting of three subsystems that will be called a subject system S, a measuring device D, and
+an environment E. Note that one of the additional goals ahead will be to identify the criteria for a
+subsystem like D to be regarded as a genuine measuring device in the first place.
+Focusing momentarily on the subject system S, consider an N × N self-adjoint matrix
+ÃS = ÃS† ,
+
+(67)
+
+which may or may not be one of the subject system’s diagonal random variables.20 For example,
+ÃS could be an emergeable like those introduced in the previous subsection.
+By the spectral theorem, ÃS has a spectral decomposition of the form
+ÃS =
+
+X
+
+ãα P̃αS ,
+
+(68)
+
+α
+
+where ãα are the eigenvalues of ÃS and where P̃αS are its eigenprojectors. These eigenprojectors P̃αS
+are not generically diagonal, but they nonetheless satisfy the mutual exclusivity condition
+P̃αS P̃αS′ = δαα′ P̃αS
+
+(69)
+
+and the completeness relation
+X
+
+P̃αS = 1S ,
+
+(70)
+
+α
+
+where 1S is the identity matrix for the subject system. These eigenprojectors therefore constitute
+a projection-valued measure (PVM). Letting ẽSα be the corresponding orthonormal basis, one has
+S
+ẽS†
+α ẽα′ = δαα′ ,
+
+S
+ẽSα ẽS†
+α = P̃α .
+
+(71)
+
+If ÃS happens to be one of the subject system’s random variables, or beables, then the eigenvalues
+ãα are its magnitudes, and the eigenprojectors P̃αS are the system’s configuration projectors. If ÃS
+is instead an emergeable, then ãα and P̃αS do not yet have obvious physical meanings.
+Suppose that the measuring device D has configurations d(α) that can be labeled by the same
+index α that appears in the spectral decomposition for ÃS . Similarly, suppose that the environment
+E has configurations e(α) that can also be labeled by α.
+Generalizing the unistochastic matrix (44) from the earlier analysis of the decoherence process
+discussed in Subsection 3.7, suppose, moreover, that the composite system SDE evolves according
+20
+
+More generally, one could take ÃS to be a normal matrix, meaning a matrix that commutes with its adjoint ÃS† .
+
+23
+
+to an overall unistochastic transition matrix
+2
+SDE
+ΓSDE
+ide,i0 d0 e0 (t ← 0) = |Uide,i0 d0 e0 (t ← 0)| .
+
+(72)
+
+Generalizing also the composite-system wave function (47) from Subsection 3.7, and letting ẽSα′ ,i′
+denote the i′ th component of the basis vector ẽSα′ with respect to the subject system’s configuration
+basis eSi′ , suppose that the three subsystems interact up to a time t′ > 0 in such a way that they
+end up with the overall wave function21
+ X S ′ S
+′
+ΨSDE
+Ψ̃α′ t ẽα′ ,i′ δd′ d(α′ ) δe′ e(α′ ) .
+i′ d′ e′ t =
+
+(73)
+
+α′
+
+Mirroring the analogous formula (46) in Subsection 3.7, the composite system’s relative timeevolution operator factorizes between the three subsystems for later times t > t′ :
+
+
+
+
+U SDE t ← t′ = U S t ← t′ ⊗ U D t ← t′ ⊗ U E t ← t′ .
+
+(74)
+
+Then the composite system’s wave function for times t > t′ after the interaction is
+ΨSDE
+ide (t) =
+
+X
+
+ SDE ′ 
+SDE
+′
+Uide,i
+′ d′ e′ t ← t Ψi′ d′ e′ t
+
+i′ ,e′ ,d′
+
+=
+
+XX
+i′
+
+
+
+ E
+
+D
+′
+′
+UiiS′ t ← t′ Ψ̃Sα′ t′ ẽSα′ ,i′ Udd(α
+′ ) t ← t Uee(α′ ) t ← t .
+
+(75)
+
+α′
+
+Invoking the Born rule (23) in Subsection 3.2, it follows from this explicit expression for the
+composite system’s wave function that the joint probabilities for t > t′ are given by
+2
+SDE
+pSDE
+ide (t) = |Ψide (t)| .
+
+(76)
+
+Marginalizing over the configuration i of the subject system S as well as the configuration e of
+the environment E, and invoking the unitarity of both the subject system’s relative time-evolution
+operator U S (t ← t′ ) and the environment’s relative time-evolution operator U E (t ← t′ ), if follows
+from a short calculation that the standalone probabilities pD
+d (t) for the measuring device D alone
+′
+for t > t are given by
+X
+
+
+D
+′ 2
+S
+′ 2
+pD
+(t)
+=
+|Udd(α
+(77)
+′ ) t ← t | |Ψ̃α′ t | .
+d
+α′
+
+In the limit t → t′ , this last result implies that
+
+
+′
+S
+′ 2
+pD
+d(α′ ) t = |Ψ̃α′ t | .
+21
+
+(78)
+
+It is straightforward to write down idealized
+examples of suitable unitary time-evolution operators for the comP
+D
+E
+S
+′
+posite system. One choice is U SDE (t′ ) ≡ α′ P̃αS′ ⊗ Rd(α
+′ ) ⊗ Re(α′ ) , where P̃α′ is the α th eigenprojector appearing in
+S
+D
+E
+the spectral decomposition for Ã , and where Rd(α′ ) and Re(α′ ) are unitary transformations for the measuring device
+and the environment, respectively, that put them in the configurations d(α′ ) and e(α′ ).
+
+24
+
+Hence, the measuring device D has a standalone probability |Ψ̃Sα′ (t′ )|2 of ending up in its configuration d(α′ ), exactly as predicted by the textbook version of the Born rule. One can then naturally
+define an expectation value ⟨ÃS (t′ )⟩ for ÃS at t′ as the usual kind of statistical average over device
+readings:
+X
+
+
+′
+⟨ÃS t′ ⟩ ≡
+ãα pD
+(79)
+d(α′ ) t .
+α
+
+This analysis establishes that as long as there exists a form of unistochastic time evolution for
+the composite system SDE that arrives at the appropriate wave function, the matrix ÃS represents
+a genuine observable, in the sense that the time evolution leads to the measuring device ending up
+in the correct outcome-configuration with the correct Born-rule probability.
+For times t > t′ after the interaction, (77) implies that the time t′ is a division event for the
+measuring device, as defined in Subsection 3.7:
+
+
+ΓD (t) = ΓD t ← t′ ΓD t′ for t > t′ .
+
+(80)
+
+Here, the measuring device’s dynamics for times t > t′ is given by the relative unistochastic transition
+matrix
+
+
+′
+D
+′ 2
+ΓD
+(81)
+dd(α′ ) t ← t ≡ |Udd(α′ ) t ← t | .
+If the observable ÃS is an emergeable, as opposed to one of the subject system’s (diagonal)
+random variables, or beables, (19), then the subject system S does not experience a division event
+at t′ , in contrast with the measuring device D. Instead, the subject system remains mired in indivisible time evolution at t′ , with some stochastically evolving underlying configuration. Moreover,
+if indeed ÃS is an emergeable, then the measurement result obtained by the measuring device is an
+emergent effect of the interaction between the subject system and the measuring device rather than
+transparently revealing a physical aspect of the configuration of the subject system alone.
+Despite t′ not necessarily being a division event for the subject system S, one can nevertheless
+compute the standalone probability pSi (t) for the subject system to be in its ith configuration for
+times t > t′ by marginalizing over the measuring device D and the environment E. By another
+straightforward calculation, one finds
+
+
+X X
+
+
+
+U S′ (t ← t′ )U S′ t ← t′ ẽS′ ′ ẽS′ ′ |Ψ̃Sα′ t′ |2 .
+pSi (t) =
+α′
+
+i′1 ,i′2
+
+ii1
+
+ii2
+
+α ,i2 α ,i1
+
+(82)
+
+′
+Recognizing |Ψ̃Sα′ (t′ )|2 from (78) as the standalone probability pD
+d(α′ ) (t ) for the measuring device
+D to end up in its configuration d(α′ ) at the time t′ , and recalling both the configuration projectors
+PiS and the eigenprojectors P̃αS appearing in the spectral decomposition (68) for ÃS , one can write
+pSi (t) more succinctly as
+pSi (t) = tr(PiS ρS (t)).
+(83)
+
+25
+
+Here, the subject system’s density matrix ρS (t) for t > t′ is given by
+S
+
+ρ (t) ≡ U
+
+S
+
+"
+#
+ X D
+
+ S
+′
+t←t
+pd(α′ ) t P̃α′ U S† t ← t′ .
+′
+
+(84)
+
+α′
+
+One can therefore recast the expectation value (79) for ÃS as
+
+
+⟨ÃS t′ ⟩ = tr(ÃS ρS t′ ),
+
+(85)
+
+which precisely mirrors the formula (18) for the expectation value of a (diagonal) random variable
+from Subsection 3.2.
+Furthermore, the formula (82) for pSi (t) above yields a linear relationship between the standalone
+′
+′
+S
+probabilities pD
+d(α′ ) (t ) for the measuring device D at t and the standalone probabilities pi (t) for
+the subject system S at t > t′ :
+pSi (t) =
+
+X
+
+
+
+′ D
+′
+ΓSD
+i,d(α′ ) t ← t pd(α′ ) t .
+
+(86)
+
+α′
+′
+The entries ΓSD
+i,d(α′ ) (t ← t ) of the hybrid relative transition matrix appearing here are given explicitly
+by
+
+ X S
+′
+(87)
+Uii′ (t ← t′ )UiiS′ t ← t′ ẽSα′ ,i′ ẽSα′ ,i′ .
+ΓSD
+t
+←
+t
+≡
+′
+i,d(α )
+i′1 ,i′2
+
+2
+
+1
+
+2
+
+1
+
+Because these matrix entries do not depend on the measuring device’s standalone probabilities
+′
+pD
+d(α′ ) (t ), they naturally serve as conditional probabilities for the subject system S to be in its ith
+configuration at the time t > t′ , given that the measuring device D is in its configuration d(α′ ) at
+t′ :
+
+
+′
+pSD i, t|d(α′ ), t′ ≡ ΓSD
+(88)
+i,d(α′ ) t ← t .
+
+4.3
+
+Wave-function collapse
+
+Importantly, notice that one can write the hybrid transition matrix (87) from the previous subsection
+in a form that resembles the dictionary (15):
+
+
+
+′
+S†
+t ← t′ PiS U S t ← t′ P̃αS ).
+ΓSD
+i,d(α′ ) t ← t = tr(U
+
+(89)
+
+Rearranging the right-hand side gives the equation
+
+′
+S S|α′ ,t′
+ΓSD
+(t)),
+i,d(α′ ) t ← t = tr(Pi ρ
+
+(90)
+
+′ ′
+
+with a conditional density matrix ρS|α ,t (t) for the subject system S at the time t > t′ naturally
+defined by time-evolving the eigenprojector P̃αS′ from t′ to t:
+
+
+′ ′
+ρS|α ,t (t) ≡ U S t ← t′ P̃αS′ U S† t ← t′ .
+26
+
+(91)
+
+Thus, the calculation (82) of the standalone probabilities pSi (t) for the subject system at t > t′
+in the previous subsection reduces to the statement that they are given by
+pSi (t) = tr(PiS ρS (t)),
+
+(92)
+
+where the subject system’s density matrix ρS (t), which was originally defined in (84) in the previous subsection, can equivalently be expressed as a probabilistic mixture of the conditional density
+′ ′
+′
+matrices ρS|α ,t (t) defined in (91), statistically weighted by the measurement probabilities pD
+d(α′ ) (t ):
+ρS (t) ≡
+
+X
+
+
+′ ′
+′
+ρS|α ,t (t)pD
+d(α′ ) t .
+
+(93)
+
+α′
+
+Taking stock of these results, one sees that to make future predictions for t > t′ about the
+subject system S, conditioned on the measuring device’s result d(α′ ) at t′ , one uses the conditional
+′
+S S|α′ ,t′ (t)) from (90), in which the subject system’s density
+probabilities ΓSD
+i,d(α′ ) (t ← t ) = tr(Pi ρ
+′ ′
+matrix has effectively been replaced by the conditional density matrix ρS|α ,t (t). This conditional
+density matrix corresponds to a collapsed state vector or wave function defined as
+
+′ ′
+ΨS|α ,t (t) ≡ U t ← t′ ẽSα .
+
+(94)
+
+The phenomenon of wave-function collapse therefore reduces to a prosaic example of conditioning.
+By contrast, for an observer who does not know the specific measurement result d(α′ ), the
+correct density matrix ρS (t) to use is the one defined in (93) in the previous subsection. Again, this
+density matrix consists of an appropriate probabilistic mixture of conditional or collapsed density
+matrices that are statistically weighted over the measurement results.
+
+4.4
+
+The measurement problem
+
+According to the foregoing treatment of the measurement process, a measuring device is an ordinary
+physical system that can carry out a measurement of an observable and then ends up in a final
+configuration that reflects a definite measurement outcome. The probabilities for a measuring
+device’s various possible measurement outcomes are given by the textbook Born rule (78), and
+conditioning on the specific measurement outcome leads to the textbook formula (94) for wavefunction collapse. Hence, this picture arguably has the resources to solve the measurement problem
+(Myrvold, 2022).
+The stochastic-quantum correspondence is also helpful for understanding the measurement process in another important way. Textbook treatments typically regard measuring devices as axiomatic
+primitives, without providing clear principles for deciding which kinds of systems merit being called
+measuring devices. The approach taken toward the measurement process in this paper not only
+gives a candidate resolution of the measurement problem but also yields a natural set of criteria
+for defining what counts as a good measuring device in the first place, without the need to regard
+measuring devices as special among all other systems in any truly fundamental way. Based on this
+27
+
+approach, one sees that a good measuring device should be a physical system with at least as many
+configurations as possible outcomes for the observable to be measured (at least up to the desired
+level of experimental resolution), it should admit an overall form of dynamics that results in the
+correct final correlations, and it should be in sufficiently strong contact with a noisy environment
+to generate a robust division event at the conclusion of the measurement interaction.22
+
+4.5
+
+The uncertainty principle
+
+Again, the preceding treatment of the measurement process leads to the textbook Born rule (78) and
+the textbook formula (94) for wave-function collapse. As a consequence, any pair of observables Ã, B̃
+and their respective standard deviations ∆Ã, ∆B̃ will satisfy the Heisenberg-Robertson uncertainty
+principle (Heisenberg 1927, Robertson 1929),
+1
+∆Ã ∆B̃ ≥ |tr(i[ÃB̃ − B̃ Ã]ρ)|,
+2
+
+(95)
+
+as follows from any of the standard proofs.
+The stochastic-quantum correspondence goes beyond replicating the uncertainty principle by
+painting a clearer picture of what the uncertainty principle physically means. Consider for simplicity
+the case in which Ã = A is a random variable, or beable, and B̃ is an emergeable, in the language
+of Subsection 4.1. Then A has a direct interpretation solely in terms of the subject system’s
+configuration space, whereas B̃ encodes an emergent pattern in the subject system’s dynamics that
+can nonetheless show up in the measurement outcomes of a measuring device.
+Suppose that A has a definite value or magnitude at some initial time 0. Then, assuming that
+A has no degeneracies in its spectrum, the subject system must be in a specific configuration with
+probability 1 at the initial time 0. The overall stochastic dynamics will then lead to uncertainty in
+the outcome of any measurement of B̃.
+Suppose that one goes ahead and measures B̃, so that a definite measurement outcome emergently shows up in the configuration of a measuring device at some time t′ > 0. The analysis
+in Subsection 4.3 then implies that there is an inevitable disturbance in the subject system that
+leads its density matrix to end up effectively as a non-diagonal matrix equal to an eigenprojector
+of B̃. A non-diagonal density matrix signifies that the system is in the midst of an indivisible
+stochastic process, as explained in Subsection 3.8. In the present circumstances, that indivisible
+stochastic process is precisely one that would ensure that if B̃ were measured again shortly after t′ ,
+then the measuring device would obtain the same outcome for B̃ as before. However, being in the
+midst of an indivisible stochastic process also implies uncertainty in the subject system’s underlying
+configuration, thereby rendering the value of A uncertain.
+22
+
+The first two of these three criteria would be standard requirements for a measuring device even without worrying
+about indivisible stochastic dynamics or quantum theory. Note that without the third criterion—strong contact with
+an environment—one obtains a “latent measurement” (Dicke 1989; Glick, Adami 2020).
+
+28
+
+5
+
+Discussion and Future Work
+
+5.1
+
+Indivisible quantum theory
+
+This paper has shown that one can reconstruct the mathematical formalism and all the empirical
+predictions of quantum theory using simpler, more physically transparent axioms than the standard
+Dirac-von Neumann axioms. Rather than postulating Hilbert spaces and their ingredients from
+the beginning, one instead posits a physical model, called an indivisible stochastic process, based
+on trajectories in configuration spaces following generically indivisible stochastic dynamics. The
+stochastic-quantum correspondence then shows that every quantum system can be viewed as the
+Hilbert-space representation of an underlying indivisible stochastic processes.
+This new axiomatic approach naturally suggests a new interpretation of quantum theory grounded
+in the theory of stochastic processes. According to this highly adaptable interpretation, which one
+could naturally call the indivisible interpretation of quantum theory, or just indivisible quantum
+theory, systems have underlying physical configurations in configuration spaces at all times.
+This perspective deflates some of the most mysterious features of quantum theory. In particular,
+one sees that density matrices, wave functions, and all the other ingredients of Hilbert spaces, while
+highly useful, are merely mathematical appurtenances. These appurtenances should therefore not
+be assigned direct physical meanings or treated as though they directly represent physical objects,
+any more than Lagrangians or Hamilton’s principal functions directly represent physical objects.
+Superposition is then not a literal smearing of physical objects but is merely a mathematical artifact
+of catching a system in the middle of an indivisible stochastic process, as represented using a Hilbertspace formulation and wave functions.
+Moreover, from this standpoint, canonical quantization need not be regarded as the promotion
+of classical observables to noncommutative operators by fiat but can be implemented (when mathematically feasible) simply by generalizing a classical system’s dynamics from being deterministic to
+being stochastic, with all the exotic features of quantum theory then emerging automatically. As
+a consequence, this formulation of canonical quantization potentially offers more straightforward
+techniques for coupling classical systems to quantum systems in real-world applications.
+
+5.2
+
+The category problem
+
+In an important sense, the stochastic-quantum correspondence and the indivisible interpretation also
+legitimize many standard practices followed in physics and in other scientific areas like astronomy,
+chemistry, biology, and paleontology. To see why, notice that according to the thoroughly instrumentalist and operationalist Dirac-von Neumann axioms, the only predictions provided by textbook
+quantum theory are predictions about a rather narrow category of things: measurement outcomes,
+probabilities of measurement outcomes, and expectation values that are averages of measurement
+outcomes statistically weighted by measurement-outcome probabilities (Griffiths 2018; Townsend
+2012; Shankar 1994; Sakurai, Napolitano 2010; Schumacher, Westmoreland 2010). Meanwhile, scientists in all areas of research talk about a much broader category of phenomena—from the mixing
+29
+
+of gases in the primordial universe to the spontaneous appearance of genetic mutations—that presumably just happen in some way, according to happening probabilities, in the past, present, or
+future. Strictly speaking, however, the happening of phenomena, as a category, lies outside the
+axiomatic ambit of textbook quantum theory, which refers only to connecting the measurement
+settings of chemical detectors and telescopes to the probabilities of their measurement outcomes.
+The inability of textbook quantum theory to account for the happening of phenomena represents
+what one might call the category problem. The category problem either means that scientists are not
+speaking honestly or coherently about their research, or that textbook quantum theory is inadequate
+as a physical theory.
+Decoherence alone cannot bridge the categorical gap between measurement-outcome probabilities and happening probabilities, because decoherence can only temporarily change whatever
+orthonormal basis momentarily diagonalizes a system’s density matrix (and, after all, every density
+matrix is always diagonal in some orthonormal basis). After a system undergoes decoherence, textbook quantum theory then still requires one to make a direct appeal to the measurement axioms to
+translate the final density matrix into a statement about probabilities, which will then axiomatically
+end up being measurement-outcome probabilities rather than happening probabilities.
+Nor can appealing to some sort of thermodynamic limit resolve the discrepancy either. In
+order for a limit in a physical context to make sense, there should be clearly physical ingredients
+or constituents involved. Furthermore, the end result of the limit should gradually emerge as a
+better and better physical approximation at finite stages of the limiting process, simply because
+a rigorous limit consists of inequalities between finite (if arbitrarily large or small) parameters.
+For example, in the hydrodynamic limit of a system of classical interacting particles, the particles
+are the physical ingredients, and one sees fluid-like behavior gradually emerge as a better and
+better physical approximation as the number of particles progressively increases. In the case of
+textbook quantum theory, by contrast, every finite stage of any purported thermodynamic limit
+features only measurement outcomes and measurement-outcome probabilities, so there are no clearly
+physical ingredients or constituents, and the categorical gap between measurement outcomes and
+the happening of phenomena never closes.
+The stochastic-quantum correspondence and the indivisible interpretation yield a much richer
+version of quantum theory in which physical phenomena really happen, with probabilities that
+are really happening probabilities, and therefore not only resolves the category problem but also
+vindicates the ways that scientists talk about the world. Measurement-outcome probabilities are
+then merely a special case, arising when what is actually happening is a change to the configuration
+of a measuring device.
+
+5.3
+
+Interpretational issues
+
+A formulation or interpretation of quantum theory that posits physical configurations separate
+from—or, in the present case, instead of—the standard ingredients of Hilbert spaces can be thought
+of as a kind of hidden-variables theory. In keeping with the Bell-Kochen-Specker theorem (Bell
+30
+
+1966; Kochen, Specker 1967), indivisible quantum theory is a manifestly contextual theory, with a
+given quantum system’s beables belonging to a specific measurement context, and various classes
+of emergeables belonging to other measurement contexts, as detailed in Subsection 4.2.
+Indivisible quantum theory is based on non-Markovian stochastic dynamics, so it lies outside the
+ontological models framework of Harrigan and Spekkens (2010). In particular, the wave function
+is neither ontic nor entirely epistemic but has a law-like or nomic character, as is clear from its
+definition (20) as part of the time-evolution operator.23 As such, the theorem of Pusey, Barrett,
+and Rudolph (2012) does not apply.
+Because indivisible quantum theory invokes hidden variables in the form of underlying physical
+configurations, this framework for quantum theory shares some aspects with the de Broglie-Bohm
+formulation, or Bohmian mechanics (de Broglie 1930; Bohm 1952a, 1952b). However, in contrast
+to indivisible quantum theory, Bohmian mechanics employs deterministic dynamics and features a
+fundamental guiding equation that explicitly breaks Lorentz invariance by singling out a preferred
+foliation of spacetime into spacelike hypersurfaces. The indivisible interpretation instead takes seriously what experiments strongly suggest—that the dynamics of quantum theory is indeterministic,
+that there is no fundamentally preferred foliation of spacetime, and that quantum systems can exhibit genuinely non-Markovian behavior (Glick, Adami 2020). Indivisible quantum theory is also
+more flexible and model-independent than Bohmian mechanics and works for all kinds of quantum
+systems, beyond the case of systems of fixed numbers of finitely many non-relativistic particles.
+In contrast with the Everett interpretation (Everett 1957, 1973; Wallace 2012), also known as
+the ‘many worlds’ interpretation, the indivisible interpretation assumes that quantum systems, like
+classical systems, have definite configurations in configuration spaces and does not attempt to derive probability from non-probabilistic assumptions or grapple with fundamental aspects of personal
+identity in a universe continuously branching into large (and somewhat undefined) numbers of parallel worlds. Simply put, there are no fundamental wave functions in the indivisible interpretation,
+meaning that there is nothing in the ontology that branches into a multitude of worlds, so the
+approach taken in this paper is more metaphysically modest than the Everett interpretation.
+Unlike stochastic-collapse theories (Ghirardi, Remini, Weber 1986; Bassi, Ghirardi 2003), indivisible quantum theory does not invoke any fundamental violations of unitarity and does not require
+introducing any new constants of nature to specify dynamical-collapse rates. That said, there are
+common threads between indivisible quantum theory and some approaches to stochastic-collapse
+theories that demote the wave function from having a physical status (Bedingham 2018).24
+The indivisible interpretation shares some features with the modal interpretations (Krips 1969;
+Van Fraassen 1972; Vermaas, Dieks 1995; Bacciagaluppi, Hemmo 1996; Lombardi, Dieks 2021),
+including an insistence that systems always have definite configurations of some kind at every
+moment in time, while assigning a law-like, objective role to at least some forms of probability. One
+difference between the indivisible interpretation and most of the modal interpretations, however,
+23
+
+Indeed, in Section 6 of their 2010 paper, Harrigan and Spekkens specifically note that models based on “nomic”
+wave functions and stochastic dynamical laws lie outside their framework.
+24
+The author would like to thank an anonymous reviewer for suggesting this point.
+
+31
+
+is the indivisible interpretation’s insistence that the definite configuration of a given system is
+an element of a classical-looking configuration space rather than corresponding more abstractly
+to features of a Hilbert space. The indivisible interpretation also avoids some of the ontological
+instabilities that are a serious challenge for most of the modal interpretations (Vermaas 1999).
+
+5.4
+
+Future directions
+
+Future work will address questions of locality and causation. Looking forward, it would also be
+interesting to see what implications the stochastic-quantum correspondence could have for both
+phenomenological stochastic processes, like those in biology or finance, as well as for future work in
+fundamental physics, like quantum gravity.
+More broadly, by recasting the Hilbert-space formulation of quantum theory as merely a convenient way to represent a large class of stochastic processes, one opens the door to searching for
+totally different representations that might look nothing at all like Hilbert spaces and that could
+allow for the construction of more general kinds of stochastic processes. Perhaps one could even
+find a way to generalize the theory beyond stochastic processes altogether.
+
+Acknowledgments
+The author would especially like to acknowledge Emily Adlam, David Albert, Howard Georgi, David
+Kagan, and Logan McCarty for extensive discussions during the writing of this paper. The author
+would also like to thank Scott Aaronson, Ignacio Cirac, Ned Hall, David Kaiser, Serhii Kryhin, Barry
+Loewer, Alex Meehan, Xiao-Li Meng, Simon Milz, Kavan Modi, Wayne Myrvold, Filip Niewinski,
+Jill North, Jamie Robins, Noel Swanson, Vivishek Sudhir, Xi Yin, and Nicole Yunger Halpern for
+helpful conversations.
+
+Declarations
+Funding, Conflicts of Interest, and Data Availability: The author has no funding sources to
+declare, any conflicts of interest to report, or any data to make available.
+
+References
+[1] A. Auffeves and P. Grangier. “Recovering the Quantum Formalism from Physically
+Realist Axioms”. Scientific Reports, 7:43365, December 2017. arXiv:1610.06164v2,
+doi:10.1038/srep43365.
+[2] D. J. Bedingham. “Collapse Models and Space-Time Symmetries”. In S. Gao, editor,
+Collapse of the Wave Function: Models, Ontology, Origin, and Implications, pages 74–94.
+Cambridge University Press, 2018. arXiv:1612.09470, doi:10.1017/9781316995457.
+006.
+32
+
+[3] J. S. Bell. “On the Problem of Hidden Variables in Quantum Mechanics”. Reviews of
+Modern Physics, 38(3):447–452, July 1966. doi:10.1103/RevModPhys.38.447.
+[4] J. S. Bell. “Introduction to the Hidden-Variable Question”. In B. d’Espagnat, editor,
+Foundations of Quantum Mechanics, Volume Course IL of 49th International School of
+Physics “Enrico Fermi”, pages 171–181. Academic Press, Varenna, Italy, 1971. Report
+No. CERN-TH-1220.
+[5] J. S. Bell. “Subject and Object”. In J. Mehra, editor, The Physicist’s Conception of
+Nature, pages 687–690. D. Reidel, Dordrecht, 1973. Report No. CERN-TH-1582.
+[6] J. S. Bell. “On the Impossible Pilot Wave”. Foundations of Physics, 12:989–999, October
+1982. doi:10.1007/BF01889272.
+[7] A. Bassi and G. Ghirardi. “Dynamical Reduction Models”. Physical Reports,
+379(5):257–426, 2003. URL: https://www.sciencedirect.com/science/article/
+pii/S0370157303001030, arXiv:quant-ph/0302164, doi:10.1016/S0370-1573(03)
+00103-0.
+[8] G. Bacciagaluppi and M. Hemmo. “Modal Interpretations, Decoherence and Measurements”. Studies in History and Philosophy of Science Part B: Studies in History and
+Philosophy of Modern Physics, 27(3):239–277, 1996. doi:10.1016/S1355-2198(96)
+00002-0.
+[9] N. Bohr. “Can Quantum-Mechanical Description of Physical Reality be Considered
+Complete?”. Physical Review, 48(8):696, 1935. doi:10.1103/PhysRev.48.696.
+[10] D. J. Bohm. “A Suggested Interpretation of the Quantum Theory in Terms of ‘Hidden’
+Variables. I”. Physical Review, 85(2):166–179, January 1952. doi:10.1103/PhysRev.
+85.166.
+[11] D. J. Bohm. “A Suggested Interpretation of the Quantum Theory in Terms of ‘Hidden’
+Variables. II”. Physical Review, 85(2):180–193, January 1952. doi:10.1103/PhysRev.
+85.180.
+[12] F. A. Bopp. “Quantenmechanische Statistik und Korrelationsrechnung”. Zeitschrift für
+Naturforschung A, 2(4):202–216, 1947. doi:10.1515/zna-1947-0402.
+[13] F. A. Bopp. “Ein für die Quantenmechanik bemerkenswerter Satz der Korrelationsrechnung”. Zeitschrift für Naturforschung A, 7(1):82–87, 1952. doi:10.1515/
+zna-1952-0117.
+[14] F. A. Bopp. “Statistische Untersuchung des Grundprozesses der Quantentheorie der
+Elementarteilchen”. Zeitschrift für Naturforschung A, 8(1):6–13, 1953. doi:10.1515/
+zna-1953-0103.
+33
+
+[15] H. Brown. “Aspects of Objectivity in Quantum Mechanics”. In J. Butterfield and
+C. Pagonis, editors, From Physics to Philosophy, pages 45–70. Cambridge University
+Press, 1999. URL: https://philpapers.org/rec/BROAOO-2.
+[16] L. de Broglie. An Introduction to the Study of Wave Mechanics. E. P. Dutton and
+Company, Inc., 1930.
+[17] M. Daumer, D. Dürr, S. Goldstein, and N. Zanghì. “Naive Realism about Operators”.
+Erkenntnis, 45(2):379–397, November 1996. arXiv:quant-ph/9601013, doi:10.1007/
+BF00276801.
+[18] R. H. Dicke. “Quantum Measurements, Sequential and Latent”. Foundations of Physics,
+19(4):385–395, April 1989. doi:10.1007/BF00731832.
+[19] P. A. M. Dirac. The Principles of Quantum Mechanics. Oxford University Press, 1st
+edition, 1930.
+[20] P. A. M. Dirac. “The Lagrangian in Quantum Mechanics”. Physikalische Zeitschrift der
+Sowjetunion, 3(1):64–72, 1933.
+[21] J. L. Doob. Stochastic Processes. Wiley-Interscience, 1990.
+[22] A. Einstein, B. Podolsky, and N. Rosen. “Can Quantum-Mechanical Description of
+Physical Reality Be Considered Complete?”. Physical Review, 47(10):777–780, May 1935.
+doi:10.1103/PhysRev.47.777.
+[23] H. Everett III. “ ‘Relative State’ Formulation of Quantum Mechanics”. Reviews of
+Modern Physics, 29(3):454–462, July 1957. doi:10.1103/RevModPhys.29.454.
+[24] H. Everett III. “The Theory of the Universal Wave Function”. In The Many-Worlds
+Interpretation of Quantum Mechanics, Volume 1, page 3, 1973.
+[25] I. Fényes. “Eine wahrscheinlichkeitstheoretische Begründung und Interpretation der
+Quantenmechanik”. Zeitschrift für Physik, 132(1):81–106, February 1952. doi:10.1007/
+BF01338578.
+[26] R. P. Feynman. The Principle of Least Action in Quantum Mechanics. PhD thesis,
+Princeton University, Princeton, NJ, 1942.
+[27] R. P. Feynman. “Space-Time Approach to Non-Relativistic Quantum Mechanics”. Reviews of modern physics, 20(2):367, April 1948. doi:10.1103/RevModPhys.20.367.
+[28] R. P. Feynman, R. B. Leighton, and M. Sands. The Feynman Lectures on Physics,
+Volume 3. Addison-Wesley, 1965. URL: https://www.feynmanlectures.caltech.edu/
+III_toc.html.
+34
+
+[29] S. Friederich. “Introducing the Q-Based Interpretation of Quantum Theory”. The British
+Journal for the Philosophy of Science, 75(3):769–795, September 2024. arXiv:2106.
+13502, doi:10.1086/716196.
+[30] J. R. Glick and C. Adami. “Markovian and Non-Markovian Quantum Measurements”. Foundations of Physics, July 2020. arXiv:1701.05636, doi:10.1007/
+s10701-020-00362-4.
+[31] G. Ghirardi, A. Rimini, and T. Weber. “Unified Dynamics for Microscopic and Macroscopic Systems”. Physical Review D, 34(2):470–491, 1986. doi:10.1103/PhysRevD.34.
+470.
+[32] D. J. Griffiths and D. F. Schroeter. Introduction to Quantum Mechanics. Cambridge
+University Press, 3rd edition, 2018.
+[33] W. Heisenberg. “Über den anschaulichen Inhalt der quantentheoretischen Kinematik
+und Mechanik (‘About the Descriptive Content of Quantum Theoretical Kinematics and
+Mechanics’)”. Zeitschrift für Physik, 43(3):172–198, 1927. doi:10.1007/BF01397280.
+[34] A. Horn. “Doubly Stochastic Matrices and the Diagonal of a Rotation Matrix”. American
+Journal of Mathematics, 76(3):620–630, 1954. doi:10.2307/2372705.
+[35] R. A. Horn. “The Hadamard Product”. In Matrix Theory and Applications, Volume 40,
+pages 87–169, 1990. doi:10.1090/psapm/040/1059485.
+[36] N. Harrigan and R. W. Spekkens. “Einstein, Incompleteness, and the Epistemic View
+of Quantum States”. Foundations of Physics, 40(2):125–157, 2010. arXiv:0706.2661,
+doi:10.1007/s10701-009-9347-0.
+[37] M. Keyl. “Fundamentals of Quantum Information Theory”. Physics Reports, 369(5):431–
+548, October 2002. arXiv:0202122, doi:10.1016/S0370-1573(02)00266-1.
+[38] K. Korzekwa and M. Lostaglio. “Quantum Advantage in Simulating Stochastic Processes”. Physical Review X, 11(2):021019, April 2021. arXiv:2005.02403, doi:10.
+1103/PhysRevX.11.021019.
+[39] K. Kraus. “General State Changes in Quantum Theory”. Annals of Physics,
+64(2):311–335, June 1971. URL: https://www.sciencedirect.com/science/article/
+pii/0003491671901084, doi:10.1016/0003-4916(71)90108-4.
+[40] H. P. Krips. “Two Paradoxes in Quantum Mechanics”. Philosophy of Science, 36(2):145–
+152, June 1969. URL: https://www.jstor.org/stable/186167.
+[41] S. B. Kochen and E. P. Specker. “The Problem of Hidden Variables in Quantum Mechanics”. Indiana University Mathematics Journal, 17(1):59–87, 1967.
+35
+
+[42] O. Lombardi and D. Dieks. “Modal Interpretations of Quantum Mechanics”. In E. N.
+Zalta and U. Nodelman, editors, The Stanford Encyclopedia of Philosophy. Metaphysics
+Research Lab, Stanford University, Summer 2024 edition, 2024. URL: https://plato.
+stanford.edu/archives/sum2024/entries/qm-modal.
+[43] S. Milz and K. Modi. “Quantum Stochastic Processes and Quantum Non-Markovian
+Phenomena”. PRX Quantum, 2:030201, May 2021. arXiv:2012.01894v2, doi:10.
+1103/PRXQuantum.2.030201.
+[44] J. E. Moyal. “Quantum Mechanics as a Statistical Theory”. Mathematical Proceedings
+of the Cambridge Philosophical Society, 45(1):99–124, January 1949. doi:10.1017/
+S0305004100000487.
+[45] W. Myrvold. “Philosophical Issues in Quantum Theory”. In E. N. Zalta and U. Nodelman, editors, The Stanford Encyclopedia of Philosophy. Metaphysics Research Lab,
+Stanford University, Fall 2022 edition, 2022. URL: https://plato.stanford.edu/
+archives/fall2022/entries/qt-issues/.
+[46] A. Ney and D. Z. Albert. The Wave Function: Essays on the Metaphysics of Quantum
+Mechanics. Oxford University Press, 2013.
+[47] E. Nelson. “Dynamical Theories of Brownian Motion”. 1967.
+[48] E. Nelson. “Quantum Fluctuations”. 1985.
+[49] P. Nylen, T.-Y. Tam, and F. Uhlig. “On the Eigenvalues of Principal Submatrices of
+Normal, Hermitian and Symmetric Matrices”. Linear and Multilinear Algebra, 36(1):69–
+78, 1993. doi:10.1080/03081089308818276.
+[50] E. Parzen. Stochastic Processes. Holden-Day, 1962.
+[51] M. F. Pusey, J. Barrett, and T. Rudolph. “On the Reality of the Quantum State”. Nature
+Physics, 8(6):475–478, 2012. arXiv:1111.3328, doi:10.1038/nphys2309.
+[52] H. P. Robertson. “The Uncertainty Principle”. Physical Review, 34(1):163–164, July
+1929. doi:10.1103/PhysRev.34.163.
+[53] M. Rosenblatt. Random Processes. Oxford University Press, 1962.
+[54] S. Ross. Stochastic Processes. John Wiley and Sons, 2nd edition, 1995.
+[55] I. Schur. “Bemerkungen zur Theorie der beschränkten Bilinearformen mit unendlich
+vielen Veränderlichen”. Journal für die reine und angewandte Mathematik, 140:1–28,
+1911. URL: https://eudml.org/doc/149352.
+[56] E. Schrödinger. “An Undulatory Theory of the Mechanics of Atoms and Molecules”.
+Physical Review, 28(6):1049–1070, December 1926. doi:10.1103/PhysRev.28.1049.
+36
+
+[57] R. Shankar. Principles of Quantum Mechanics. Plenum Press, 2nd edition, 1994.
+[58] J. J. Sakurai and J. J. Napolitano. Modern Quantum Mechanics. Addison-Wesley, 2nd
+edition, 2010.
+[59] W. F. Stinespring. “Positive Functions on C*-algebras”. Proceedings of the American
+Mathematical Society, 6(2):211–216, April 1955. doi:10.2307/2032342.
+[60] E. C. G. Stueckelberg. “Quantum Theory in Real Hilbert Space”. Helvetica Physica
+Acta, 33(4):727–752, 1960. URL: https://www.e-periodica.ch/digbib/view?pid=
+hpa-001:1960:33::715#735.
+[61] B. Schumacher and M. Westmoreland. Quantum Processes, Systems, and Information.
+Cambridge University Press, 1st edition, 2010.
+[62] R. C. Thompson. “Lecture Notes from a Johns Hopkins University Lecture Series”.
+Unpublished lecture notes, 1989.
+[63] J. S. Townsend. A Modern Approach to Quantum Mechanics. Cambridge University
+Press, 2nd edition, 2012.
+[64] B. C. Van Fraassen. “A Formal Approach to the Philosophy of Science”. In R. Colodny,
+editor, Paradigms and Paradoxes: The Philosophical Challenge of the Quantum Domain,
+pages 303–366. University of Pittsburgh Press, 1972.
+[65] P. E. Vermaas and D. G. B. J. Dieks. “The Modal Interpretation of Quantum Mechanics
+and Its Generalization to Density Operators”. Foundations of Physics, 25(1):145–158,
+1995. doi:10.1007/BF02054662.
+[66] P. E. Vermaas. A Philosopher’s Understanding of Quantum Mechanics: Possibilities
+and Impossibilities of a Modal Interpretation. Cambridge University Press, 1999. URL:
+https://books.google.com/books?id=X2V769s0QIYC.
+[67] J. von Neumann. Mathematische Grundlagen der Quantenmechanik. Berlin: Springer,
+1932.
+[68] D. Wallace. The Emergent Multiverse: Quantum Theory According to the Everett Interpretation. Oxford University Press, 2012.
+[69] M. M. Wolf and J. I. Cirac. “Dividing Quantum Channels”. Communications in
+Mathematical Physics, 279:147–168, 2008. arXiv:math-ph/0611057, doi:10.1007/
+s00220-008-0411-y.
+[70] S. Weinberg. The Quantum Theory of Fields, Volume 1. Cambridge University Press,
+1996.
+37
+
+[71] E. P. Wigner. “On the Quantum Correction for Thermodynamic Equilibrium”. Physical
+Review, 40(5):749–759, June 1932. doi:10.1103/PhysRev.40.749.
+[72] M. M. Wilde. Quantum Information Theory. Cambridge University Press, 2017. arXiv:
+1106.1445, doi:10.1017/9781316809976.001.
+
+38
+
+

@@ -32,7 +32,7 @@ T(b, t₂ | a, t₁) = P(b, t₂; a, t₁) / P(a, t₁)
 
 A process is **temporally divisible** if, for any intermediate time t₂ between t₁ and t₃,
 the transition matrix factorises through the intermediate states —
-the [[Chapman-Kolmogorov Equation]]:
+the [[Temporal Divisibility|Chapman-Kolmogorov equation]]:
 
 ```
 T(c, t₃ | a, t₁) = Σ_b T(c, t₃ | b, t₂) · T(b, t₂ | a, t₁)
@@ -119,6 +119,14 @@ See [[Quantum Interpretations]] for a fuller survey.
 - Wave-function collapse reduces to Bayesian updating; no dynamical collapse is needed.
 - Bell's theorem has a local-realist loophole through indivisibility.
 - The framework is ontically realist: definite states at all times.
+
+## Relation to earlier work
+
+This 2025 paper is a synthesis and consolidation. The foundational technical paper is
+[[The Stochastic-Quantum Correspondence]] (arXiv:2302.10778, 2023), which establishes the
+dictionary Γᵢⱼ = |Uᵢⱼ|², the Stinespring dilation argument, division events, emergeables, and
+the category problem in full detail. The formal theorem version is
+[[The Stochastic-Quantum Theorem]] (arXiv:2309.03085).
 
 ## Sources
 
