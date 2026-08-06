@@ -105,6 +105,22 @@ New page: `pilot-wave-hidden-markov.md`. Covers: six contemporary views of the q
 
 Index updated.
 
+## [2026-08-06] lint | 17 pages checked, 3 issues found, 2 fixed
+
+Pages checked: all 15 wiki pages + index + AGENTS. Issues: (1) `property-based-testing.md` missing from index — fixed; (2) stale `wiki/experiments/` directory with duplicate content — stubs replaced with redirect notices; (3) `wiki/experiments.md` status page missing — created. AGENTS.md updated with experiments convention (single source of truth rule + 5 maintenance rules). Index updated.
+
+## [2026-08-06] ingest | Norsen — "Local Causality and Completeness: Bell vs. Jarrett" (arXiv:0808.2178)
+
+New page: `norsen-bell-local-causality.md`. Key content: Bell's local causality requires *complete* λ; Jarrett decomposition only valid for incomplete λ; Norsen's rebuttal to Peaceful Coexistence. Propagated to: `bells-theorem-and-nonlocality.md` (new section on indivisibility loophole and completeness requirement). Index updated.
+
+## [2026-08-06] ingest | Adler — "Why decoherence has not solved the measurement problem" (arXiv:quant-ph/0112095)
+
+New page: `adler-decoherence-measurement.md`. Key content: proper vs. improper mixture; ISP escapes the critique via always-definite configurations. Propagated to: `stochastic-quantum-correspondence.md` (new section on proper/improper distinction). Index updated.
+
+## [2026-08-06] ingest | Adlam & Barandes — "Against Many Worlds" (arXiv:2607.17086)
+
+New page: `against-many-worlds.md`. Covers: structural trilemma on Born rule in MWI (axiomatic, deductive, inductive — all blocked); Deutsch-Wallace circularity; ISP as positive contrast. Propagated to: `quantum-interpretations.md` (MWI section updated with Adlam-Barandes result). Index updated.
+
 ## [2026-08-05] ingest | Barandes — "A Deflationary Account of Quantum Theory and its Implications for the Complex Numbers" (arXiv:2602.01043)
 
 Raw: `wiki/raw/deflationary-account-qt.pdf` (487 KB), extracted to `wiki/raw/deflationary-account-qt.txt` (985 lines). Full paper read before writing.

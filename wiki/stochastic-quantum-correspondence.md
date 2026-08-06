@@ -325,6 +325,17 @@ The stochastic-quantum correspondence is not only foundational:
   always have definite configurations with genuine happening probabilities.
 - The wave function is nomic (law-like), not ontic or epistemic; PBR theorem does not apply.
 
+## On the proper/improper mixture distinction
+
+[[Adler: Why Decoherence Has Not Solved the Measurement Problem]] (arXiv:quant-ph/0112095)
+argues decoherence produces an *improper* mixture — a mathematical artefact of partial trace,
+not a genuine probability distribution over definite outcomes. The ISP framework escapes this
+critique: since configurations are always definite, the mixture is always *proper* — the
+Born-rule probabilities describe genuine ignorance about which configuration the system
+occupies, not a superposition of coexisting branches. The measurement problem is dissolved
+not by modifying dynamics but by starting with an ontology in which definite facts always
+exist. See experiment [[W02 — Division Events]] for the residual tension.
+
 ## Sources
 
 - Barandes, J.A. (2023). "The Stochastic-Quantum Correspondence." *Philosophy of Physics* 3(1): 8. arXiv:2302.10778. https://arxiv.org/pdf/2302.10778

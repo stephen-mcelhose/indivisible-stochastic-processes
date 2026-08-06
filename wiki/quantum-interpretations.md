@@ -104,6 +104,13 @@ quantum cosmology (no external observer required).
 **Weakness:** the preferred-basis problem (which decomposition into branches is physical?); the
 meaning of probability when all outcomes happen; the ontological extravagance of vast multiplicity.
 
+Adlam and Barandes ([[Against Many Worlds]], 2026) give a structural impossibility result: MWI
+cannot obtain the Born rule via any of the three logically available routes (axiomatic,
+deductive, inductive) without circularity or re-introducing hidden postulates. The deductive
+route via decision theory (Deutsch-Wallace) is criticised for smuggling in the Born rule
+through rationality axioms; the inductive route is criticised for requiring a branch measure
+that presupposes Born-rule weighting.
+
 ### Bohmian mechanics (de Broglie–Bohm, pilot-wave)
 
 **Support in SKZ poll: 0%**

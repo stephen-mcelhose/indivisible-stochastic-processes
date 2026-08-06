@@ -242,6 +242,17 @@ quantifies it in a device-independent way.
 - Bell nonlocality is a device-independent resource enabling DI-QKD, randomness certification,
   and self-testing.
 
+## On the indivisibility loophole and Bell's completeness requirement
+
+[[Norsen: Local Causality and Completeness — Bell vs. Jarrett]] (arXiv:0808.2178) sharpens
+the question. Norsen establishes that Bell's local causality requires a *complete*
+specification λ of the shielding region — not merely a Markovian state. This bears directly
+on the indivisibility loophole: the loophole's force depends on whether an indivisible
+process admits any complete historical λ that factors the joint Alice-Bob correlations.
+If such a λ exists (even defined over the full history), Norsen's argument would close the
+loophole. If no such λ exists because indivisibility is irreducible, the loophole is genuine.
+This is the precise question for experiment [[W03 — Bell Loophole]].
+
 ## Sources
 
 - Brunner, N., Cavalcanti, D., Pironio, S., Scarani, V., Wehner, S. (2014). "Bell nonlocality." *Rev. Mod. Phys.* 86, 419. arXiv:1303.2849. https://arxiv.org/pdf/1303.2849

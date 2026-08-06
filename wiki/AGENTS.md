@@ -32,9 +32,29 @@ quantum computing) are in scope when they illuminate the core themes.
 
 - **Page slugs**: `kebab-case.md` (e.g., `temporal-divisibility.md`)
 - **Frontmatter**: every page must have `title`, `tags`, `sources`, `updated`
-- **Cross-references**: `[[Page Slug]]` wikilinks (never relative paths)
+- **Cross-references**: `[[Page Slug]]` wikilinks (never relative paths) — *except* experiment links (see below)
 - **Sources section**: every page ends with `## Sources` listing raw inputs
 - **Dates**: `date -u +%Y-%m-%d` at execution time
+
+## Experiments
+
+The `experiments/` directory (at the repo root, **not** inside `wiki/`) contains an adversarial
+research programme probing weaknesses in the Barandes ISP programme.
+
+**Single source of truth:** `experiments/wXX-name/README.md` — hypothesis, stage log, papers to
+ingest, code primitives needed. **Never duplicate this content in the wiki.**
+
+**Wiki integration:** `wiki/experiments.md` is a lightweight status mirror: one row per experiment
+(ID, severity, stage, wiki pages under test). Link to experiments using relative paths
+`[W03](../experiments/w03-bell-loophole/)` — these are out-of-wiki links and do not use `[[wikilinks]]`.
+
+**Maintenance rules (apply during every ingest, query, and lint):**
+
+1. **New experiment created** → add one row to `wiki/experiments.md` status table; no other wiki changes.
+2. **Experiment stage advances** → update the Stage column in `wiki/experiments.md` only.
+3. **Paper ingested because of an experiment** → note in the experiment README stage log; the wiki page handles the knowledge.
+4. **Experiment produces findings** → treat findings as a new source; run `ingest` normally; propagate to wiki pages listed in the experiment's row; update Stage to **RESOLVED** in `wiki/experiments.md`.
+5. **Lint check** → verify every row in `wiki/experiments.md` has a corresponding directory in `experiments/`; verify Stage values are current.
 
 ## Raw sources
 
